@@ -1,361 +1,713 @@
 <!DOCTYPE html>
 <html lang="bn" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ব্যাসনির্বাণ (byasnirvaan) — বাংলা ছোটকাগজ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ব্যাসনির্বাণ (byasnirvaan) — ছোটকাগজ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="bn-core-style">
+    :root {
+      --bn-bg: #f5f1e8;
+      --bn-paper: #fcfaf5;
+      --bn-ink: #1f1d1b;
+      --bn-muted: #5c564f;
+      --bn-accent: #7f2b22;
+      --bn-border: #dfd7c8;
+      --bn-radius: 6px;
+      --bn-body-size: 18px;
+      --bn-heading-scale: 1.35;
+    }
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bn-bg);
+      color: var(--bn-ink);
+      font-family: "SolaimanLipi", "Noto Serif Bengali", serif;
+      font-size: var(--bn-body-size);
+      line-height: 1.85;
+    }
 
-    <!-- বাংলা ওয়েবফন্টসমূহ: SolaimanLipi (প্রধান), Noto Serif Bengali, Kalpurush, Hind Siliguri -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
-    <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+    a { color: var(--bn-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    <style>
-        /* ডাইনামিক থিম ও টাইপোগ্রাফি ভেরিয়েবল */
-        :root {
-            --bg-color: #faf9f6;
-            --surface-color: #ffffff;
-            --ink-color: #141414;
-            --muted-color: #555555;
-            --border-color: #e4e1d8;
-            --accent-color: #8b1e1e;
-            --soft-bg: #f3f1eb;
-            --active-font: 'SolaimanLipi', 'Noto Serif Bengali', 'Kalpurush', sans-serif;
-        }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
 
-        body.dark-mode {
-            --bg-color: #121211;
-            --surface-color: #1b1b19;
-            --ink-color: #ecebe4;
-            --muted-color: #a3a197;
-            --border-color: #2f2f2b;
-            --soft-bg: #242421;
-        }
+    /* Top bar (Sree / Bindu inspired) */
+    .topbar {
+      border-bottom: 1px solid var(--bn-border);
+      background: var(--bn-paper);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .meta-line { color: var(--bn-muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--ink-color);
-            font-family: var(--active-font);
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
+    .btn {
+      border: 1px solid var(--bn-border);
+      background: var(--bn-paper);
+      color: var(--bn-ink);
+      padding: 6px 12px;
+      border-radius: var(--bn-radius);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--bn-accent);
+      border-color: var(--bn-accent);
+      color: #ffffff;
+    }
+    .btn.active {
+      border-color: var(--bn-accent);
+      box-shadow: inset 0 0 0 1px var(--bn-accent);
+    }
 
-        .bg-surface { background-color: var(--surface-color); }
-        .bg-soft { background-color: var(--soft-bg); }
-        .border-hair { border-color: var(--border-color); }
-        .text-ink { color: var(--ink-color); }
-        .text-muted { color: var(--muted-color); }
-        .text-accent { color: var(--accent-color); }
-        .bg-accent { background-color: var(--accent-color); }
-        .border-accent { border-color: var(--accent-color); }
+    /* Masthead */
+    .masthead {
+      padding: 34px 0 22px;
+      border-bottom: 1px solid var(--bn-border);
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: calc(var(--bn-body-size) * var(--bn-heading-scale) * 1.65);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--bn-ink);
+    }
+    .masthead h1 span {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--bn-muted);
+      margin-left: 8px;
+    }
+    .tagline {
+      margin: 8px 0 18px;
+      color: var(--bn-muted);
+      font-size: 17px;
+    }
 
-        .editorial-text {
-            line-height: 1.95;
-            font-size: 1.125rem;
-        }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--bn-border);
+      border-radius: var(--bn-radius);
+      background: var(--bn-paper);
+      color: var(--bn-ink);
+      font-family: inherit;
+      font-size: 15px;
+    }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabs {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--bn-border);
+      margin-top: 18px;
+      padding-bottom: 2px;
+    }
+    .tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--bn-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      color: var(--bn-accent);
+      border-bottom-color: var(--bn-accent);
+      font-weight: 600;
+    }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: #a8a498; border-radius: 99px; }
+    /* Editorial layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--bn-paper);
+      border: 1px solid var(--bn-border);
+      border-radius: var(--bn-radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--bn-accent);
+      font-weight: 600;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: calc(var(--bn-body-size) * var(--bn-heading-scale) * 0.95);
+      line-height: 1.35;
+    }
+    .byline { font-size: 14px; color: var(--bn-muted); }
+    .excerpt { margin: 0; color: var(--bn-ink); font-size: 16px; }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--bn-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-up { animation: fadeUp 0.22s ease-out forwards; }
+    /* Studio Drawer (Always high-contrast, never inherits broken modal text) */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: #fcfaf5;
+      color: #1f1d1b;
+      border-left: 1px solid #d5cbb8;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.14);
+      z-index: 90;
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      padding: 14px 16px;
+      background: #1f1d1b;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head button {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 4px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f1d1b;
+    }
+    .field select, .field input[type="text"], .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cfc5b4;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1f1d1b;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .swatch {
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid rgba(0,0,0,0.22);
+      cursor: pointer;
+      padding: 0;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-        @keyframes slideInRight {
-            from { transform: translateX(100%); }
-            to { transform: translateX(0); }
-        }
-        .animate-slide-in { animation: slideInRight 0.25s ease-out forwards; }
-
-        /* সম্পাদক মোড ভিজিবিলিটি */
-        body.admin-active .admin-only { display: inline-flex; }
-        body.admin-active .admin-block { display: block; }
-        .admin-only, .admin-block { display: none; }
-
-        /* প্রিন্ট / পিডিএফ সেভ স্টাইল */
-        @media print {
-            body * { visibility: hidden; }
-            #readerModal, #readerModal * { visibility: visible; }
-            #readerModal {
-                position: static !important;
-                background: #ffffff !important;
-                display: block !important;
-                padding: 0 !important;
-                overflow: visible !important;
-            }
-            #readerModalCard {
-                max-width: 100% !important;
-                max-height: none !important;
-                border: none !important;
-                box-shadow: none !important;
-                color: #000000 !important;
-                background: #ffffff !important;
-            }
-            .no-print { display: none !important; }
-        }
-    </style>
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fcfaf5;
+      color: #1f1d1b;
+      border: 1px solid #d5cbb8;
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2dacb;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .modal-top h3 { margin: 0; color: #1f1d1b; font-size: 20px; }
+  </style>
+  <style id="bn-custom-overrides"></style>
 </head>
-<body class="overflow-x-hidden selection:bg-[#141414] selection:text-white">
-
-    <!-- টপ ইউটিলিটি বার -->
-    <div class="border-b border-hair bg-surface text-xs no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar text-muted whitespace-nowrap">
-                <span id="topEstLabel">প্রতিষ্ঠা: ২০২৬</span>
-                <span>•</span>
-                <span class="font-medium" id="topUrlLabel">byasnirvaan.github.io</span>
-                <span class="hidden sm:inline">•</span>
-                <span class="hidden sm:inline" id="topEmailLabel">byasnirvaan@gmail.com</span>
-            </div>
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="themeToggleBtn" onclick="toggleTheme()" title="ডার্ক/লাইট রিডিং মোড"
-                    class="px-2.5 py-1 rounded border border-hair hover:border-current text-xs transition-colors flex items-center gap-1">
-                    <span id="themeIcon">☾</span>
-                    <span class="hidden sm:inline" id="themeText">রাত</span>
-                </button>
-                <button onclick="openSubmitModal()"
-                    class="px-2.5 py-1 rounded border border-hair hover:border-current text-xs transition-colors">
-                    লেখা পাঠান
-                </button>
-                <button id="toggleAdminBtn" onclick="toggleAdminMode()"
-                    class="px-2.5 py-1 rounded border border-hair hover:border-current text-xs font-medium transition-colors flex items-center gap-1.5">
-                    <span id="adminDot" class="w-2 h-2 rounded-full bg-neutral-400"></span>
-                    <span id="adminBtnText">সম্পাদক মোড</span>
-                </button>
-                <button onclick="openAdminDrawer()"
-                    class="admin-only px-2.5 py-1 rounded bg-accent text-white text-xs font-medium hover:opacity-90 items-center gap-1">
-                    ⚙ সেটিংস
-                </button>
-            </div>
-        </div>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="meta-line">
+        <span>প্রতিষ্ঠা: ২০২৬</span>
+        <span>•</span>
+        <span>byasnirvaan</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="openStudioBtn">ডিজাইন ও রঙ স্টুডিও</button>
+        <button class="btn primary" id="openWriteBtn">+ নতুন লেখা</button>
+      </div>
     </div>
+  </header>
 
-    <!-- ম্যাস্টহেড / হেডার -->
-    <header class="border-b border-hair bg-surface sticky top-0 z-30 no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <a href="#" onclick="resetView(event)" class="inline-flex items-baseline gap-2.5 flex-wrap">
-                        <h1 id="siteTitleDisplay" class="text-4xl sm:text-5xl font-bold tracking-tight leading-none text-ink">
-                            ব্যাসনির্বাণ
-                        </h1>
-                        <span id="siteSlugDisplay" class="text-sm sm:text-base text-muted tracking-wide font-normal">
-                            byasnirvaan
-                        </span>
-                    </a>
-                    <p id="siteTaglineDisplay" class="mt-2 text-sm sm:text-base text-muted">
-                        কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।
-                    </p>
-                </div>
+  <main class="wrap">
+    <section class="masthead">
+      <h1>ব্যাসনির্বাণ <span>byasnirvaan</span></h1>
+      <p class="tagline" id="siteTagline">কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।</p>
 
-                <!-- সার্চ ও দ্রুত যোগ -->
-                <div class="flex items-center gap-2 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-64">
-                        <input id="searchInput" type="text" placeholder="লেখা, লেখক বা বই খুঁজুন..."
-                            class="w-full border border-hair bg-soft text-ink rounded px-3 py-2 text-sm focus:outline-none focus:border-current transition-colors">
-                        <svg class="w-4 h-4 text-muted absolute right-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </div>
-                    <button onclick="openEditorModal('post')"
-                        class="admin-only shrink-0 px-3 py-2 bg-accent text-white text-xs sm:text-sm rounded hover:opacity-90 items-center gap-1">
-                        + নতুন লেখা
-                    </button>
-                </div>
-            </div>
+      <div class="toolbar">
+        <input class="search" id="searchInput" type="search" placeholder="লেখা, লেখক বা বিষয় খুঁজুন..." />
+        <button class="btn" id="exportJsonBtn">JSON ব্যাকআপ</button>
+        <button class="btn" id="importJsonBtn">JSON লোড</button>
+        <input type="file" id="importFileInput" accept=".json" hidden />
+      </div>
 
-            <!-- ডাইনামিক বিভাগ পিলস -->
-            <nav id="categoryNav" class="mt-5 pt-2.5 border-t border-hair flex items-center gap-4 overflow-x-auto no-scrollbar text-sm pb-1"></nav>
-        </div>
-    </header>
+      <nav class="tabs" id="categoryTabs"></nav>
+    </section>
 
-    <!-- সম্পাদক মোড ব্যানার -->
-    <div id="adminBanner" class="hidden bg-accent text-white text-xs no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-            <span><strong>সম্পাদক মোড চালু:</strong> লেখা, বই, ই-বুক, মন্তব্য ও বিভাগ সরাসরি যোগ/এডিট/মুছতে পারবেন।</span>
-            <div class="flex flex-wrap items-center gap-3">
-                <button onclick="openEditorModal('post')" class="underline underline-offset-2">+ লেখা</button>
-                <button onclick="openEditorModal('ebook')" class="underline underline-offset-2">+ ই-বুক</button>
-                <button onclick="openEditorModal('book')" class="underline underline-offset-2">+ বই</button>
-                <button onclick="openAdminDrawer()" class="underline underline-offset-2">সেটিংস ও ব্যাকআপ</button>
-            </div>
-        </div>
+    <section class="grid" id="postsGrid"></section>
+  </main>
+
+  <!-- Studio Drawer -->
+  <aside class="drawer" id="studioDrawer" aria-label="ডিজাইন স্টুডিও">
+    <div class="drawer-head">
+      <strong>ডিজাইন ও রঙ স্টুডিও</strong>
+      <button id="closeStudioBtn">বন্ধ</button>
     </div>
+    <div class="drawer-body">
+      <div class="field">
+        <label>এক-ক্লিক প্রিসেট</label>
+        <div class="presets" id="presetList"></div>
+      </div>
 
-    <!-- মূল কনটেন্ট -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 no-print">
+      <div class="field">
+        <label for="slotSelect">কোথাকার রঙ বদলাবেন?</label>
+        <select id="slotSelect">
+          <option value="--bn-bg">পেইজ ব্যাকগ্রাউন্ড</option>
+          <option value="--bn-paper">কার্ড / পাতার রঙ</option>
+          <option value="--bn-ink">মূল লেখার কালি</option>
+          <option value="--bn-muted">উপশিরোনাম / মেটা কালি</option>
+          <option value="--bn-accent">অ্যাকসেন্ট / লিংক / ট্যাব</option>
+          <option value="--bn-border">বর্ডার রেখা</option>
+        </select>
+      </div>
 
-        <!-- লেখক সূচি ব্যানার -->
-        <div id="authorViewBanner" class="hidden mb-8 border border-accent bg-surface rounded p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <div class="text-xs uppercase tracking-wider text-accent font-semibold">লেখক সূচি / প্রোফাইল</div>
-                <h2 id="authorViewName" class="text-2xl font-bold mt-0.5"></h2>
-                <p id="authorViewCount" class="text-xs text-muted mt-0.5"></p>
-            </div>
-            <button onclick="resetView()" class="px-3.5 py-1.5 text-xs border border-hair rounded hover:border-current">
-                ← সব লেখায় ফিরে যান
-            </button>
+      <div class="field">
+        <label>২২ রঙের প্যালেট</label>
+        <div class="swatches" id="paletteGrid"></div>
+      </div>
+
+      <div class="field">
+        <label for="customPicker">কাস্টম হেক্স রঙ</label>
+        <div class="row-2">
+          <input type="color" id="customPicker" value="#7f2b22" style="width:100%;height:38px;border:1px solid #cfc5b4;border-radius:6px;" />
+          <button class="btn" id="resetThemeBtn">ডিফল্ট থিম</button>
         </div>
+      </div>
 
-        <!-- ইশতেহার / অবস্থান -->
-        <section id="manifestoSection" class="mb-10 border border-hair bg-surface rounded p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-semibold tracking-wider uppercase text-accent border border-accent px-2 py-0.5 rounded-sm">
-                    আমাদের অবস্থান / ইশতেহার
-                </span>
-                <span id="issueBadge" class="text-xs text-muted">প্রাক-সংখ্যা ০১ • ২০২৬</span>
+      <div class="field">
+        <label for="bodySizeRange">মূল লেখার আকার: <span id="bodySizeVal">18px</span></label>
+        <input type="range" id="bodySizeRange" min="15" max="24" value="18" style="width:100%;" />
+      </div>
+
+      <div class="field">
+        <label for="headingScaleRange">শিরোনাম অনুপাত: <span id="headingScaleVal">1.35</span></label>
+        <input type="range" id="headingScaleRange" min="1.1" max="1.7" step="0.05" value="1.35" style="width:100%;" />
+      </div>
+
+      <div class="field">
+        <label for="radiusRange">কোণার গোলাই (Radius): <span id="radiusVal">6px</span></label>
+        <input type="range" id="radiusRange" min="0" max="18" value="6" style="width:100%;" />
+      </div>
+
+      <div class="field">
+        <label for="customCssArea">অ্যাডভান্সড CSS (ঐচ্ছিক)</label>
+        <textarea id="customCssArea" rows="5" placeholder=".masthead h1 { letter-spacing: 0.02em; }"></textarea>
+        <button class="btn primary" id="applyCssBtn" style="margin-top:8px;width:100%;">CSS প্রয়োগ ও সংরক্ষণ</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Reader / Editor Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">পাঠ</h3>
+        <button class="btn" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "byasnirvaan_v3_state";
+    const CATEGORIES = ["সব", "কবিতা", "মুক্তগদ্য", "গল্প", "প্রবন্ধ", "অনুবাদ", "সাক্ষাৎকার"];
+    const PALETTE = [
+      ["কাগজ", "#fcfaf5"], ["পুরোনো কাগজ", "#f5f1e8"], ["খাকি", "#e6dcc8"], ["কালি", "#1f1d1b"],
+      ["সিঁদুর", "#7f2b22"], ["ইট", "#a44232"], ["আলতা", "#962a4b"], ["মেরুন", "#5a1e28"],
+      ["বর্ষা সবুজ", "#26473b"], ["শ্যাওলা", "#496953"], ["জলপাই", "#686e5a"], ["তমাল", "#1a312b"],
+      ["স্লেট নীল", "#1d3557"], ["প্রুশিয়ান", "#264653"], ["আকাশী ছাই", "#5b758c"], ["কোবাল্ট", "#2a57b8"],
+      ["সরিষা", "#a87e00"], ["তামাটে", "#ab5f1c"], ["হিংগুল", "#c25730"], ["বেগুনি", "#4a2c5a"],
+      ["ল্যাভেন্ডার", "#6b5878"], ["মাটি ধূসর", "#7c7268"]
+    ];
+    const PRESETS = [
+      { name: "বিন্দু কাগজ", vars: { "--bn-bg": "#f5f1e8", "--bn-paper": "#fcfaf5", "--bn-ink": "#1f1d1b", "--bn-muted": "#5c564f", "--bn-accent": "#7f2b22", "--bn-border": "#dfd7c8" } },
+      { name: "শ্রী কালি", vars: { "--bn-bg": "#ecebe6", "--bn-paper": "#f9f8f5", "--bn-ink": "#171717", "--bn-muted": "#525252", "--bn-accent": "#1d3557", "--bn-border": "#d4d1c8" } },
+      { name: "বর্ষা সবুজ", vars: { "--bn-bg": "#e9eee9", "--bn-paper": "#f8faf8", "--bn-ink": "#1a241f", "--bn-muted": "#4f5e56", "--bn-accent": "#26473b", "--bn-border": "#ccd6cf" } },
+      { name: "রাত্রী পাণ্ডুলিপি", vars: { "--bn-bg": "#151413", "--bn-paper": "#1e1c1a", "--bn-ink": "#ebe5da", "--bn-muted": "#a89f91", "--bn-accent": "#d07b68", "--bn-border": "#332f2b" } }
+    ];
+
+    const DEFAULT_STATE = {
+      activeCategory: "সব",
+      search: "",
+      theme: {
+        vars: { ...PRESETS[0].vars },
+        bodySize: 18,
+        headingScale: 1.35,
+        radius: 6,
+        customCss: ""
+      },
+      posts: [
+        {
+          id: "p1",
+          title: "রাত্রির ক্যানন ও ভাঙা আয়না",
+          author: "অনিমেষ প্রাচ্য",
+          category: "কবিতা",
+          excerpt: "শব্দের ভেতর যে নীরবতা জমে থাকে, তা কোনো অভিধানে ধরা পড়ে না।",
+          body: "শব্দের ভেতর যে নীরবতা জমে থাকে,\nতা কোনো অভিধানে ধরা পড়ে না।\nপুরোনো কাগজের ভাঁজে লুকিয়ে থাকে\nএকটি অসমাপ্ত পঙ্‌ক্তি।"
+        },
+        {
+          id: "p2",
+          title: "ছোটকাগজের ভূগোল: কেন্দ্রহীনতার খোঁজ",
+          author: "সম্পাদকীয় ডেস্ক",
+          category: "প্রবন্ধ",
+          excerpt: "বাণিজ্যিক কোলাহলের বাইরে দাঁড়িয়ে লিটল ম্যাগাজিন কীভাবে নিজের ভাষা গড়ে।",
+          body: "ছোটকাগজ কখনোই সংখ্যাগরিষ্ঠের তাড়ায় চলে না। এর শক্তি তার ধীরতায়, পরীক্ষায় এবং নিজস্ব মুদ্রণ-চেতনায়।"
+        }
+      ]
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return {
+          ...DEFAULT_STATE,
+          ...raw,
+          theme: { ...DEFAULT_STATE.theme, ...(raw.theme || {}), vars: { ...DEFAULT_STATE.theme.vars, ...((raw.theme && raw.theme.vars) || {}) } },
+          posts: Array.isArray(raw.posts) && raw.posts.length ? raw.posts : DEFAULT_STATE.posts
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      for (const [k, v] of Object.entries(state.theme.vars)) {
+        root.style.setProperty(k, v);
+      }
+      root.style.setProperty("--bn-body-size", state.theme.bodySize + "px");
+      root.style.setProperty("--bn-heading-scale", state.theme.headingScale);
+      root.style.setProperty("--bn-radius", state.theme.radius + "px");
+      document.getElementById("bn-custom-overrides").textContent = state.theme.customCss || "";
+
+      document.getElementById("bodySizeRange").value = state.theme.bodySize;
+      document.getElementById("bodySizeVal").textContent = state.theme.bodySize + "px";
+      document.getElementById("headingScaleRange").value = state.theme.headingScale;
+      document.getElementById("headingScaleVal").textContent = state.theme.headingScale;
+      document.getElementById("radiusRange").value = state.theme.radius;
+      document.getElementById("radiusVal").textContent = state.theme.radius + "px";
+      document.getElementById("customCssArea").value = state.theme.customCss || "";
+
+      const slot = document.getElementById("slotSelect").value;
+      document.getElementById("customPicker").value = state.theme.vars[slot] || "#7f2b22";
+    }
+
+    function renderTabs() {
+      const box = document.getElementById("categoryTabs");
+      box.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (state.activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { state.activeCategory = cat; saveState(); renderTabs(); renderPosts(); };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderPosts() {
+      const q = (state.search || "").trim().toLowerCase();
+      const filtered = state.posts.filter(p => {
+        const catOk = state.activeCategory === "সব" || p.category === state.activeCategory;
+        const qOk = !q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      const grid = document.getElementById("postsGrid");
+      grid.innerHTML = filtered.length ? "" : `<p style="color:var(--bn-muted)">কোনো লেখা পাওয়া যায়নি।</p>`;
+      filtered.forEach(p => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="cat">${escapeHtml(p.category)}</div>
+          <h2>${escapeHtml(p.title)}</h2>
+          <div class="byline">${escapeHtml(p.author)}</div>
+          <p class="excerpt">${escapeHtml(p.excerpt)}</p>
+          <div class="card-foot">
+            <button class="btn" data-read="${p.id}">পড়ুন</button>
+            <button class="btn" data-edit="${p.id}">এডিট</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openPostEditor(postId = null) {
+      const existing = state.posts.find(p => p.id === postId) || { id: "", title: "", author: "অনিমেষ প্রাচ্য", category: "কবিতা", excerpt: "", body: "" };
+      openModal(existing.id ? "লেখা সম্পাদনা" : "নতুন লেখা যোগ", `
+        <form id="postForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field"><label>শিরোনাম</label><input type="text" name="title" required value="${escapeAttr(existing.title)}" /></div>
+          <div class="row-2">
+            <div class="field"><label>লেখক</label><input type="text" name="author" required value="${escapeAttr(existing.author)}" /></div>
+            <div class="field">
+              <label>বিভাগ</label>
+              <select name="category">
+                ${CATEGORIES.filter(c => c !== "সব").map(c => `<option ${c === existing.category ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
             </div>
-            <p id="manifestoTextDisplay" class="text-base sm:text-lg leading-relaxed max-w-4xl">
-                কল্লোল-পরবর্তী নাগরিক স্মৃতি, জীবনানন্দের নিঃসঙ্গতা ও হাংরির ভাঙন পেরিয়ে আজকের ছোটকাগজ আর কোনো স্থির কেন্দ্র খোঁজে না। ‘ব্যাসনির্বাণ’ কোনো মূলস্রোতের উত্তরসূরি নয়; বরং প্রতিষ্ঠিত রুচির বাইরে দাঁড়িয়ে মুক্তগদ্য, ভাষিক বিচ্যুতি, অনুবাদ, ই-বুক ও অসমাপ্ত পাণ্ডুলিপির একটি অস্থির আর্কাইভ।
-            </p>
-            <div class="mt-4 flex flex-wrap items-center gap-4 text-sm">
-                <button onclick="filterCategory('ইশতেহার')" class="text-accent font-semibold hover:underline">ইশতেহারসমূহ দেখুন →</button>
-                <button onclick="document.getElementById('booksSection').scrollIntoView({behavior:'smooth'})" class="hover:underline">ব্যাসনির্বাণের বই →</button>
-                <button onclick="document.getElementById('ebooksSection').scrollIntoView({behavior:'smooth'})" class="hover:underline">ই-বুক সংগ্রহ →</button>
-                <button onclick="openSubmitModal()" class="hover:underline">লেখা পাঠান →</button>
-            </div>
-        </section>
+          </div>
+          <div class="field"><label>সংক্ষিপ্ত ভূমিকা</label><input type="text" name="excerpt" value="${escapeAttr(existing.excerpt)}" /></div>
+          <div class="field"><label>মূল লেখা</label><textarea name="body" rows="8">${escapeHtml(existing.body)}</textarea></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            ${existing.id ? `<button type="button" class="btn" id="deletePostBtn">মুছুন</button>` : ""}
+            <button type="submit" class="btn primary">সংরক্ষণ</button>
+          </div>
+        </form>
+      `);
+      document.getElementById("postForm").onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing.id || ("p_" + Date.now()),
+          title: fd.get("title").trim(),
+          author: fd.get("author").trim(),
+          category: fd.get("category"),
+          excerpt: fd.get("excerpt").trim() || fd.get("body").trim().slice(0, 90),
+          body: fd.get("body")
+        };
+        if (existing.id) {
+          state.posts = state.posts.map(p => p.id === existing.id ? item : p);
+        } else {
+          state.posts.unshift(item);
+        }
+        saveState();
+        renderPosts();
+        closeModal();
+      };
+      const del = document.getElementById("deletePostBtn");
+      if (del) del.onclick = () => {
+        state.posts = state.posts.filter(p => p.id !== existing.id);
+        saveState();
+        renderPosts();
+        closeModal();
+      };
+    }
 
-        <!-- ব্যাসনির্বাণের বই -->
-        <section id="booksSection" class="mb-12">
-            <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-hair mb-5">
-                <div>
-                    <h2 class="text-2xl font-bold leading-none">ব্যাসনির্বাণের বই</h2>
-                    <p class="text-xs text-muted mt-1.5">এই ছোটকাগজ থেকে প্রকাশিত মুদ্রিত গ্রন্থসমূহ ও উপবিভাগ</p>
-                </div>
-                <button onclick="openEditorModal('book')" class="admin-only px-3 py-1.5 bg-accent text-white text-xs rounded items-center gap-1">
-                    + নতুন বই যোগ করুন
-                </button>
-            </div>
-            <div id="bookSubnav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4 text-xs sm:text-sm"></div>
-            <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </section>
+    function initStudio() {
+      const presetBox = document.getElementById("presetList");
+      PRESETS.forEach(pr => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = pr.name;
+        b.onclick = () => {
+          state.theme.vars = { ...pr.vars };
+          saveState();
+          applyTheme();
+        };
+        presetBox.appendChild(b);
+      });
 
-        <!-- ই-বুক সেকশন -->
-        <section id="ebooksSection" class="mb-12">
-            <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-hair mb-5">
-                <div>
-                    <h2 class="text-2xl font-bold leading-none">ই-বুক ও পিডিএফ সংখ্যা</h2>
-                    <p class="text-xs text-muted mt-1.5">ফ্রি ডাউনলোড এবং পেইড সংগ্রহ—সম্পাদক মোড থেকে যেকোনোটি পরিবর্তনযোগ্য</p>
-                </div>
-                <button onclick="openEditorModal('ebook')" class="admin-only px-3 py-1.5 bg-accent text-white text-xs rounded items-center gap-1">
-                    + নতুন ই-বুক যোগ করুন
-                </button>
-            </div>
-            <div id="ebooksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-        </section>
+      const palBox = document.getElementById("paletteGrid");
+      PALETTE.forEach(([name, hex]) => {
+        const b = document.createElement("button");
+        b.className = "swatch";
+        b.title = `${name} (${hex})`;
+        b.style.background = hex;
+        b.onclick = () => {
+          const slot = document.getElementById("slotSelect").value;
+          state.theme.vars[slot] = hex;
+          saveState();
+          applyTheme();
+        };
+        palBox.appendChild(b);
+      });
 
-        <!-- মূল ফিড + সাইডবার -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div class="lg:col-span-8">
-                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-hair mb-2">
-                    <h2 id="feedHeading" class="text-xl sm:text-2xl font-bold">সাম্প্রতিক লেখা</h2>
-                    <div class="flex items-center gap-3 text-xs text-muted">
-                        <span id="postCountLabel">০টি লেখা</span>
-                        <button onclick="resetView()" id="clearFilterBtn" class="hidden text-accent underline">সব দেখুন</button>
-                    </div>
-                </div>
+      document.getElementById("slotSelect").onchange = () => {
+        const slot = document.getElementById("slotSelect").value;
+        document.getElementById("customPicker").value = state.theme.vars[slot] || "#7f2b22";
+      };
+      document.getElementById("customPicker").oninput = (e) => {
+        const slot = document.getElementById("slotSelect").value;
+        state.theme.vars[slot] = e.target.value;
+        saveState();
+        applyTheme();
+      };
+      document.getElementById("bodySizeRange").oninput = (e) => {
+        state.theme.bodySize = Number(e.target.value);
+        saveState();
+        applyTheme();
+      };
+      document.getElementById("headingScaleRange").oninput = (e) => {
+        state.theme.headingScale = Number(e.target.value);
+        saveState();
+        applyTheme();
+      };
+      document.getElementById("radiusRange").oninput = (e) => {
+        state.theme.radius = Number(e.target.value);
+        saveState();
+        applyTheme();
+      };
+      document.getElementById("applyCssBtn").onclick = () => {
+        state.theme.customCss = document.getElementById("customCssArea").value;
+        saveState();
+        applyTheme();
+      };
+      document.getElementById("resetThemeBtn").onclick = () => {
+        state.theme = structuredClone(DEFAULT_STATE.theme);
+        saveState();
+        applyTheme();
+      };
+    }
 
-                <div id="postsList" class="divide-y divide-hair"></div>
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
 
-                <div id="emptyPosts" class="hidden py-14 text-center border border-dashed border-hair rounded bg-surface mt-4">
-                    <p class="font-medium mb-1">এই বিভাগে বা অনুসন্ধানে কোনো লেখা পাওয়া যায়নি।</p>
-                    <button onclick="resetView()" class="text-xs text-accent underline mt-1">সকল লেখা দেখুন</button>
-                </div>
-            </div>
+    // Wire events
+    const drawer = document.getElementById("studioDrawer");
+    document.getElementById("openStudioBtn").onclick = () => drawer.classList.add("open");
+    document.getElementById("closeStudioBtn").onclick = () => drawer.classList.remove("open");
+    document.getElementById("openWriteBtn").onclick = () => openPostEditor();
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
 
-            <!-- সাইডবার -->
-            <aside class="lg:col-span-4 space-y-7">
-                <div class="border border-hair bg-surface rounded p-5">
-                    <h3 class="font-bold text-base border-b border-hair pb-2 mb-3">বিভাগসমূহ</h3>
-                    <div id="sidebarCategories" class="flex flex-wrap gap-1.5"></div>
-                </div>
+    document.getElementById("searchInput").oninput = (e) => { state.search = e.target.value; renderPosts(); };
+    document.getElementById("postsGrid").onclick = (e) => {
+      const readId = e.target.dataset.read;
+      const editId = e.target.dataset.edit;
+      if (readId) {
+        const p = state.posts.find(x => x.id === readId);
+        if (p) openModal(p.title, `<div class="byline" style="margin-bottom:12px;">${escapeHtml(p.author)} • ${escapeHtml(p.category)}</div><div style="white-space:pre-line;">${escapeHtml(p.body)}</div>`);
+      } else if (editId) {
+        openPostEditor(editId);
+      }
+    };
 
-                <div class="border border-hair bg-surface rounded p-5">
-                    <h3 class="font-bold text-base border-b border-hair pb-2 mb-3">লেখক সূচি</h3>
-                    <div id="sidebarAuthors" class="flex flex-wrap gap-1.5 text-xs"></div>
-                </div>
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "byasnirvaan-backup.json";
+      a.click();
+    };
+    const fileInput = document.getElementById("importFileInput");
+    document.getElementById("importJsonBtn").onclick = () => fileInput.click();
+    fileInput.onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        state = { ...DEFAULT_STATE, ...data, theme: { ...DEFAULT_STATE.theme, ...(data.theme || {}) } };
+        saveState();
+        applyTheme();
+        renderTabs();
+        renderPosts();
+      } catch {
+        alert("সঠিক JSON ফাইল নয়।");
+      }
+    };
 
-                <div class="border border-hair bg-surface rounded p-5">
-                    <h3 class="font-bold text-base border-b border-hair pb-2 mb-3">মাসিক আর্কাইভ</h3>
-                    <ul id="archiveList" class="space-y-2 text-sm"></ul>
-                </div>
-
-                <div class="border border-hair bg-surface rounded p-5">
-                    <h3 class="font-bold text-base border-b border-hair pb-2 mb-3">লেখা পাঠান</h3>
-                    <p class="text-sm text-muted leading-relaxed mb-3">
-                        অপ্রকাশিত ও পরীক্ষামূলক লেখা ইউনিকোডে পাঠান। প্রাতিষ্ঠানিক ভদ্রতার চেয়ে ভাষিক ঝুঁকিকে আমরা অগ্রাধিকার দিই।
-                    </p>
-                    <p class="text-sm font-semibold break-all" id="sidebarEmailDisplay">byasnirvaan@gmail.com</p>
-                    <p class="text-xs text-muted mt-1" id="sidebarUrlDisplay">https://byasnirvaan.github.io</p>
-                    <button onclick="openSubmitModal()" class="mt-4 w-full py-2 bg-accent text-white text-xs font-medium rounded hover:opacity-90">
-                        লেখা পাঠানোর ফর্ম খুলুন
-                    </button>
-                </div>
-            </aside>
-        </section>
-    </main>
-
-    <!-- ফুটার -->
-    <footer class="border-t border-hair bg-surface mt-14 no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
-            <div>
-                <div id="footerTitle" class="font-bold text-base">ব্যাসনির্বাণ (byasnirvaan)</div>
-                <div id="footerNote" class="text-xs text-muted mt-1">© ২০২৬ ব্যাসনির্বাণ ছোটকাগজ • byasnirvaan.github.io • প্রকাশিত সকল লেখার স্বত্ব সংশ্লিষ্ট লেখকের।</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-muted">
-                <button onclick="openSubmitModal()" class="hover:text-ink underline underline-offset-4">লেখা পাঠান</button>
-                <button onclick="openAdminDrawer()" class="hover:text-ink underline underline-offset-4">সেটিংস ও ব্যাকআপ</button>
-                <button onclick="toggleAdminMode()" class="hover:text-ink underline underline-offset-4">সম্পাদক মোড</button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- পাঠক রিডিং মোডাল -->
-    <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-6">
-        <div id="readerModalCard" class="animate-fade-up bg-surface border border-hair rounded w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-hair bg-soft no-print">
-                <div class="flex items-center gap-2 text-xs text-muted">
-                    <span id="readCategory" class="px-2 py-0.5 bg-accent text-white rounded-sm">বিভাগ</span>
-                    <span id="readDate">তারিখ</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="window.print()" class="text-xs px-2.5 py-1 border border-hair rounded hover:border-current">
-                        ⎙ প্রিন্ট / পিডিএফ সেভ
-                    </button>
-                    <button id="readEditBtn" class="admin-only text-xs px-2.5 py-1 border border-hair rounded hover:border-current">
-                        এডিট
-                    </button>
-                    <button onclick="closeModal('readerModal')" class="p-1 rounded hover:opacity-70 text-lg leading-none px-2">✕</button>
-                </div>
-            </div>
-            <article class="overflow-y-auto px-5 sm:px-9 py-7">
-                <h2 id="readTitle" class="text-2xl sm:text-3xl font-bold leading-snug mb-2"></h2>
-                <p id="readAuthorWrap" class="text-sm text-muted pb-4 border-b border-hair mb-6">
-                    লেখক: <button id="readAuthorBtn" class="font-semibold text-accent hover:underline"></button>
-                </p>
-
-                <div id="readImageWrap" class="hidden mb-6">
-                    <img id="readImage" src="" alt="ছবি" class="w-full max-h-96 object-cover rounded border border-hair">
-                </div>
-
-                <div id="readBody" class="editorial-text whitespace-pre-line mb-6"></div>
-
-                <!-- ভিডিও / অডিও মিডিয়া -->
-                <div id="readVideoWrap" class="hidden mb-6 no-print">
-                    <h4 class="text-xs font-semibold text-muted uppercase mb-2">সংযুক্ত ভিডিও</h4>
+    initStudio();
+    applyTheme();
+    renderTabs();
+    renderPosts();
+  </script>
+</body>
+</html>
+ font-semibold text-muted uppercase mb-2">সংযুক্ত ভিডিও</h4>
                     <div class="aspect-video w-full border border-hair rounded overflow-hidden bg-black">
                         <iframe id="readVideoFrame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
                     </div>
