@@ -1440,5 +1440,127 @@
             renderAll();
         });
     </script>
+    <script id="byasnirvaan-color-studio">
+(function () {
+  const PALETTE = [
+    ["কাগজ সাদা", "#fcfaf5"], ["পুরোনো কাগজ", "#f4efe6"], ["খাকি পাণ্ডুলিপি", "#e8dec8"], ["ধূসর কালি", "#2b2927"],
+    ["সিঁদুর লাল", "#8b2e23"], ["ইটের লাল", "#a84332"], ["আলতা", "#9e2a4b"], ["মেরুন কালি", "#5c1f28"],
+    ["বর্ষা সবুজ", "#2b4c3f"], ["শ্যাওলা", "#4a6b53"], ["পাতা জলপাই", "#6b705c"], ["গাঢ় তমাল", "#1d352e"],
+    ["স্লেট নীল", "#1d3557"], ["প্রুশিয়ান", "#264653"], ["আকাশী ধূসর", "#5c768d"], ["কোবাল্ট", "#2b59c3"],
+    ["সরিষা হলুদ", "#b58900"], ["তামাটে", "#b5651d"], ["হিংগুল", "#c85a32"], ["বেগুনি কালি", "#4a2c5a"],
+    ["ল্যাভেন্ডার ছাই", "#6d597a"], ["মাটি ধূসর", "#7f746a"]
+  ];
+  const KEY = "byasnirvaan_custom_colors_v1";
+  const targets = {
+    "সব হেডিং (h1-h4)": "h1, h2, h3, h4",
+    "মূল টেক্সট (body)": "body",
+    "পেইজ ব্যাকগ্রাউন্ড": "body",
+    "কার্ড / সেকশন": "article, section, .card, main > div",
+    "লিংক ও বোতাম": "a, button",
+    "বর্ডার": "hr, article, section, header, footer"
+  };
+
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const styleTag = document.createElement("style");
+  styleTag.id = "bn-live-color-css";
+  document.head.appendChild(styleTag);
+
+  function applySaved() {
+    let css = "";
+    for (const [k, v] of Object.entries(saved)) {
+      if (k === "__bg") css += `html, body { background: ${v.color} !important; }\n`;
+      else if (k === "__fg") css += `body, p, li { color: ${v.color} !important; }\n`;
+      else if (k === "__h") css += `h1, h2, h3, h4 { color: ${v.color} !important; }\n`;
+      else if (k === "__card") css += `article, .card, section { background-color: ${v.color} !important; }\n`;
+      else if (k === "__link") css += `a { color: ${v.color} !important; }\n`;
+      else if (k === "__border") css += `*, *::before, *::after { border-color: ${v.color} !important; }\n`;
+      else if (v.selector) css += `${v.selector} { ${v.prop}: ${v.color} !important; }\n`;
+    }
+    styleTag.textContent = css;
+  }
+
+  const panel = document.createElement("div");
+  panel.style.cssText = "position:fixed;bottom:14px;right:14px;z-index:99999;background:#fffdf9;color:#1e1c1a;border:1px solid #8b2e23;border-radius:10px;padding:12px;width:270px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:sans-serif;font-size:13px;";
+  panel.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>কালার স্টুডিও (২২ রঙ)</strong>
+      <button id="bnCsClose" style="border:none;background:none;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+    <select id="bnCsSlot" style="width:100%;padding:6px;margin-bottom:8px;border:1px solid #ccc;border-radius:6px;">
+      <option value="__h">সব হেডিং (রঙ)</option>
+      <option value="__fg">মূল টেক্সট (রঙ)</option>
+      <option value="__bg">পেইজ ব্যাকগ্রাউন্ড</option>
+      <option value="__card">কার্ড ব্যাকগ্রাউন্ড</option>
+      <option value="__link">লিংক রঙ</option>
+      <option value="__border">বর্ডার রঙ</option>
+    </select>
+    <div id="bnCsSwatches" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+      <input type="color" id="bnCsPicker" value="#8b2e23" style="width:42px;height:30px;border:none;padding:0;" />
+      <button id="bnCsPickEl" style="flex:1;padding:6px;border:1px solid #8b2e23;background:#f4efe6;border-radius:6px;cursor:pointer;">যেকোনো জায়গা ধরুন</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="bnCsExport" style="flex:1;padding:6px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;">JSON</button>
+      <button id="bnCsReset" style="flex:1;padding:6px;border:1px solid #8b2e23;background:#8b2e23;color:#fff;border-radius:6px;cursor:pointer;">রিসেট</button>
+    </div>
+  `;
+  document.body.appendChild(panel);
+
+  const swBox = panel.querySelector("#bnCsSwatches");
+  const slotSel = panel.querySelector("#bnCsSlot");
+  const picker = panel.querySelector("#bnCsPicker");
+
+  function setColor(color) {
+    picker.value = color;
+    saved[slotSel.value] = { color };
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    applySaved();
+  }
+
+  PALETTE.forEach(([name, hex]) => {
+    const b = document.createElement("button");
+    b.title = `${name} (${hex})`;
+    b.style.cssText = `height:26px;border:1px solid rgba(0,0,0,.25);border-radius:4px;background:${hex};cursor:pointer;`;
+    b.onclick = () => setColor(hex);
+    swBox.appendChild(b);
+  });
+
+  picker.oninput = (e) => setColor(e.target.value);
+  panel.querySelector("#bnCsClose").onclick = () => panel.remove();
+  panel.querySelector("#bnCsReset").onclick = () => {
+    localStorage.removeItem(KEY);
+    Object.keys(saved).forEach(k => delete saved[k]);
+    applySaved();
+  };
+  panel.querySelector("#bnCsExport").onclick = () => {
+    const blob = new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "byasnirvaan-colors.json";
+    a.click();
+  };
+
+  let picking = false;
+  panel.querySelector("#bnCsPickEl").onclick = () => {
+    picking = true;
+    alert("এবার পেজের যেকোনো হেডিং বা লেখায় ট্যাপ করুন।");
+  };
+  document.addEventListener("click", (e) => {
+    if (!picking || panel.contains(e.target)) return;
+    picking = false;
+    e.preventDefault();
+    e.stopPropagation();
+    const tag = e.target.tagName.toLowerCase();
+    const id = e.target.id ? `#${e.target.id}` : "";
+    const selector = id || tag;
+    const prop = e.target.matches("h1,h2,h3,h4,p,a,span,li,label") ? "color" : "background-color";
+    saved[`el_${Date.now()}`] = { selector, prop, color: picker.value };
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    applySaved();
+  }, true);
+
+  applySaved();
+})();
+</script>
 </body>
 </html>
