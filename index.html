@@ -32,7 +32,6 @@
     }
     a { color: var(--accent); text-decoration: none; }
 
-    /* Top utility strip */
     .strip { background: var(--bar); color: var(--bar-ink); font-size: 13px; }
     .strip-in {
       max-width: 980px; margin: 0 auto; padding: 8px 16px;
@@ -44,14 +43,18 @@
     }
     .strip-btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* Centered Logo Header (Bindu-style) */
     .brand-header {
       background: var(--paper); border-bottom: 1px solid var(--border);
-      padding: 24px 16px 14px; text-align: center;
+      padding: 18px 16px 20px; position: relative; text-align: center;
     }
-    .logo-wrap {
-      display: inline-flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+    .menu-toggle {
+      position: absolute; left: 16px; top: 20px;
+      background: var(--paper); color: var(--ink); border: 1px solid var(--border);
+      width: 42px; height: 40px; border-radius: var(--radius);
+      font-size: 20px; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
+    .logo-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
     .logo-wrap img { max-height: 78px; max-width: 280px; object-fit: contain; display: block; }
     .logo-mark {
       width: 56px; height: 56px; border-radius: 999px; border: 2px solid var(--accent);
@@ -61,26 +64,46 @@
     .brand-title { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink); }
     .brand-tag { margin: 0; font-size: 14px; color: var(--muted); }
 
-    /* Nav & Search */
-    .nav-row {
-      max-width: 980px; margin: 14px auto 0; padding-top: 10px; border-top: 1px solid var(--border);
-      display: flex; gap: 14px; align-items: center; overflow-x: auto;
+    /* Left 3-dash Category Drawer */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.42);
+      display: none; z-index: 75;
     }
-    .nav-item {
-      background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 2px;
-      font-family: inherit; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap;
+    .backdrop.open { display: block; }
+    .nav-drawer {
+      position: fixed; top: 0; left: -300px; width: min(280px, 84vw); height: 100vh;
+      background: var(--paper); color: var(--ink); border-right: 1px solid var(--border);
+      box-shadow: 8px 0 26px rgba(0,0,0,.16); z-index: 85; transition: left .2s ease;
+      display: flex; flex-direction: column;
     }
-    .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+    .nav-drawer.open { left: 0; }
+    .nav-drawer-head {
+      background: var(--bar); color: var(--bar-ink); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-drawer-list { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .nav-link {
+      width: 100%; text-align: left; background: transparent; color: var(--ink);
+      border: 1px solid transparent; border-radius: var(--radius); padding: 10px 12px;
+      font-family: inherit; font-size: 16px; cursor: pointer;
+    }
+    .nav-link.active {
+      background: var(--bg); color: var(--accent); border-color: var(--border); font-weight: 700;
+    }
+
     .search-bar {
-      max-width: 980px; margin: 14px auto 0; display: flex; gap: 8px; padding: 0 16px;
+      max-width: 980px; margin: 18px auto 0; display: flex; gap: 8px; padding: 0 16px;
     }
     .search-bar input {
       flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
       background: var(--paper); color: var(--ink); font-family: inherit; font-size: 15px;
     }
 
-    /* Main container */
-    .wrap { max-width: 980px; margin: 22px auto 64px; padding: 0 16px; }
+    .wrap { max-width: 980px; margin: 20px auto 64px; padding: 0 16px; }
+    .active-filter {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 14px; font-size: 14px; color: var(--muted);
+    }
     .feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
     .card {
       background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
@@ -96,7 +119,6 @@
     }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Article Reader View */
     .article-view {
       background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 28px 24px;
@@ -109,7 +131,6 @@
     .related { margin-top: 26px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 
-    /* Comments & Replies */
     .comments-box { margin-top: 28px; }
     .comment-item {
       border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius);
@@ -120,13 +141,11 @@
       border-left: 3px solid var(--accent); background: var(--paper);
     }
 
-    /* Footer blocks (Bindu-inspired) */
     .footer-band { background: var(--paper); border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 16px; }
     .footer-in { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 12px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); cursor: pointer; }
 
-    /* Studio Drawer (always readable) */
     .drawer {
       position: fixed; top: 0; right: -440px; width: min(420px, 100vw); height: 100vh;
       background: #ffffff; color: #1b1b1b; border-left: 1px solid #d5cfc4;
@@ -148,6 +167,7 @@
     .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
     .sw { height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,.22); cursor: pointer; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .status-note { font-size: 12px; color: #26473b; min-height: 18px; }
   </style>
 </head>
 <body>
@@ -162,15 +182,24 @@
   </div>
 
   <header class="brand-header">
+    <button class="menu-toggle" id="openNavBtn" aria-label="বিভাগ মেনু" title="বিভাগ মেনু">☰</button>
     <div class="logo-wrap" id="goHomeLogo" title="হোমে ফিরুন">
       <img id="brandLogoImg" style="display:none;" alt="লোগো" />
       <div class="logo-mark" id="brandLogoMark">ব</div>
       <h1 class="brand-title" id="brandTitle" style="display:none;">ব্যাসনির্বাণ</h1>
       <p class="brand-tag" id="brandTag" style="display:none;">লিটল ম্যাগাজিন</p>
     </div>
-
-    <nav class="nav-row" id="navTabs"></nav>
   </header>
+
+  <div class="backdrop" id="drawerBackdrop"></div>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="বিভাগসমূহ">
+    <div class="nav-drawer-head">
+      <strong>বিভাগসমূহ</strong>
+      <button class="strip-btn" id="closeNavBtn">বন্ধ</button>
+    </div>
+    <div class="nav-drawer-list" id="navTabs"></div>
+  </nav>
 
   <div class="search-bar">
     <input id="searchInput" type="search" placeholder="সন্ধান করুন — লেখা, লেখক বা বিষয়..." />
@@ -209,7 +238,7 @@
   </aside>
 
   <script>
-    const KEY = "byasnirvaan_bindu_v1";
+    const KEY = "byasnirvaan_bindu_v3";
     const PALETTE = [
       "#ffffff","#f6f4ef","#e7e1d5","#1b1b1b","#8a231c","#a84332",
       "#962a4b","#5a1e28","#26473b","#496953","#686e5a","#1a312b",
@@ -270,15 +299,11 @@
           comments: []
         }
       ],
-      visits: [
-        { time: "আজ", page: "হোম", device: "মোবাইল" }
-      ],
+      visits: [{ time: "আজ", page: "হোম", device: "মোবাইল" }],
       studioPane: "brand"
     };
 
-    function cloneDef() {
-      return JSON.parse(JSON.stringify(DEFAULT_DB));
-    }
+    function cloneDef() { return JSON.parse(JSON.stringify(DEFAULT_DB)); }
 
     let db = cloneDef();
     try {
@@ -294,7 +319,7 @@
     } catch (_) {}
 
     function saveDb() {
-      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (_) {}
+      try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (_) { return false; }
     }
 
     function recordVisit(pageLabel) {
@@ -344,9 +369,15 @@
       nav.innerHTML = "";
       db.categories.forEach(cat => {
         const b = document.createElement("button");
-        b.className = "nav-item" + (db.activeCat === cat && !db.activePostId ? " active" : "");
+        b.className = "nav-link" + (db.activeCat === cat && !db.activePostId ? " active" : "");
         b.textContent = cat;
-        b.onclick = () => { db.activePostId = null; db.activeCat = cat; saveDb(); renderAll(); };
+        b.onclick = () => {
+          db.activePostId = null;
+          db.activeCat = cat;
+          saveDb();
+          closeNav();
+          renderAll();
+        };
         nav.appendChild(b);
       });
 
@@ -437,23 +468,29 @@
         (!q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.body.toLowerCase().includes(q))
       );
 
-      area.innerHTML = `<div class="feed">${
-        list.map(p => `
-          <article class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="cat-pill">${esc(p.category)}</span>
-              <span class="meta">♥ ${p.likes} • পাঠ ${p.views}</span>
-            </div>
-            <h2 onclick="openPost('${p.id}')">${esc(p.title)}</h2>
-            <div class="meta">${esc(p.author)} • ${esc(p.date)}</div>
-            <p style="margin:0;color:var(--muted);">${esc(p.excerpt)}</p>
-            <div style="display:flex;gap:8px;margin-top:auto;">
-              <button class="btn primary" onclick="openPost('${p.id}')">পড়ুন</button>
-              <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
-            </div>
-          </article>
-        `).join("") || `<p class="meta">এই বিভাগে কোনো লেখা নেই।</p>`
-      }</div>`;
+      area.innerHTML = `
+        <div class="active-filter">
+          <span>বিভাগ: <strong>${esc(db.activeCat)}</strong></span>
+          ${db.activeCat !== "সব" ? `<button class="btn" onclick="pickCat('সব')">সব দেখুন</button>` : ""}
+        </div>
+        <div class="feed">${
+          list.map(p => `
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="cat-pill">${esc(p.category)}</span>
+                <span class="meta">♥ ${p.likes} • পাঠ ${p.views}</span>
+              </div>
+              <h2 onclick="openPost('${p.id}')">${esc(p.title)}</h2>
+              <div class="meta">${esc(p.author)} • ${esc(p.date)}</div>
+              <p style="margin:0;color:var(--muted);">${esc(p.excerpt)}</p>
+              <div style="display:flex;gap:8px;margin-top:auto;">
+                <button class="btn primary" onclick="openPost('${p.id}')">পড়ুন</button>
+                <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
+              </div>
+            </article>
+          `).join("") || `<p class="meta">এই বিভাগে কোনো লেখা নেই।</p>`
+        }</div>
+      `;
     }
 
     window.goHome = () => { db.activePostId = null; saveDb(); renderAll(); };
@@ -538,20 +575,14 @@
       saveDb(); renderStudio(); renderAll();
     };
 
-    function renderStudio() {
+    function renderStudio(note = "") {
       document.querySelectorAll(".d-tab").forEach(t => t.classList.toggle("active", t.dataset.pane === db.studioPane));
       const box = document.getElementById("studioBody");
 
       if (db.studioPane === "brand") {
         box.innerHTML = `
-          <div class="field">
-            <label>লোগো আপলোড (ফাইল)</label>
-            <input type="file" id="logoFile" accept="image/*" />
-          </div>
-          <div class="field">
-            <label>অথবা লোগো লিংক (URL)</label>
-            <input id="logoUrlIn" value="${escAttr(db.logoUrl)}" placeholder="https://..." />
-          </div>
+          <div class="field"><label>লোগো আপলোড (ফাইল)</label><input type="file" id="logoFile" accept="image/*" /></div>
+          <div class="field"><label>অথবা লোগো লিংক (URL)</label><input id="logoUrlIn" value="${escAttr(db.logoUrl)}" placeholder="https://..." /></div>
           <label style="font-size:13px;"><input type="checkbox" id="showTitleChk" ${db.showTitle ? "checked" : ""}> লোগোর নিচে নাম দেখান</label>
           <div class="field"><label>পত্রিকার নাম</label><input id="titleIn" value="${escAttr(db.title)}" /></div>
           <label style="font-size:13px;"><input type="checkbox" id="showTagChk" ${db.showTag ? "checked" : ""}> ট্যাগলাইন দেখান</label>
@@ -562,11 +593,12 @@
             <button class="btn" onclick="clearLogo()">লোগো সরান</button>
             <button class="btn primary" onclick="saveBrand()">সেভ</button>
           </div>
+          <div class="status-note">${esc(note)}</div>
         `;
-        document.getElementById("logoFile").onchange = async e => {
+        document.getElementById("logoFile").onchange = e => {
           const f = e.target.files[0]; if (!f) return;
           const r = new FileReader();
-          r.onload = () => { db.logoUrl = r.result; saveDb(); applyTheme(); renderStudio(); };
+          r.onload = () => { db.logoUrl = r.result; saveDb(); applyTheme(); renderStudio("লোগো সেভ হয়েছে।"); };
           r.readAsDataURL(f);
         };
       } else if (db.studioPane === "colors") {
@@ -592,7 +624,7 @@
           </div>
           <div class="field">
             <label>ফন্ট</label>
-            <select id="fontSel" onchange="db.font=this.value;saveDb();applyTheme();">
+            <select id="fontSel">
               <option value='"SolaimanLipi", "Noto Serif Bengali", serif' ${db.font.includes("SolaimanLipi")?"selected":""}>সোলায়মানলিপি</option>
               <option value='"Noto Serif Bengali", serif' ${db.font.includes("Noto Serif")?"selected":""}>নোটো সেরিফ বাংলা</option>
               <option value='"Hind Siliguri", sans-serif' ${db.font.includes("Hind Siliguri")?"selected":""}>হিন্দ শিলিগুড়ি</option>
@@ -600,12 +632,20 @@
             </select>
           </div>
           <div class="field">
-            <label>লেখার সাইজ: ${db.size}px</label>
-            <input type="range" min="15" max="24" value="${db.size}" oninput="db.size=Number(this.value);saveDb();applyTheme();renderStudio();" />
+            <label>লেখার সাইজ: <span id="sizeLive">${db.size}</span>px</label>
+            <input id="sizeRange" type="range" min="15" max="24" value="${db.size}" />
           </div>
+          <button class="btn primary" onclick="saveColorsPane()">পরিবর্তন সেভ করুন</button>
+          <div class="status-note">${esc(note)}</div>
         `;
-        document.getElementById("slotSel").onchange = e => { db.colorSlot = e.target.value; renderStudio(); };
-        document.getElementById("pickColor").oninput = e => setSlotColor(e.target.value);
+        document.getElementById("slotSel").onchange = e => { db.colorSlot = e.target.value; saveDb(); renderStudio(); };
+        document.getElementById("pickColor").oninput = e => { db.colors[db.colorSlot] = e.target.value; applyTheme(); };
+        document.getElementById("fontSel").onchange = e => { db.font = e.target.value; applyTheme(); };
+        document.getElementById("sizeRange").oninput = e => {
+          db.size = Number(e.target.value);
+          document.getElementById("sizeLive").textContent = db.size;
+          applyTheme();
+        };
       } else if (db.studioPane === "content") {
         box.innerHTML = `
           <button class="btn primary" onclick="editPost('')">+ নতুন লেখা লিখুন</button>
@@ -638,7 +678,7 @@
       }
     }
 
-    window.clearLogo = () => { db.logoUrl = ""; saveDb(); applyTheme(); renderStudio(); };
+    window.clearLogo = () => { db.logoUrl = ""; saveDb(); applyTheme(); renderStudio("লোগো সরানো হয়েছে।"); };
     window.saveBrand = () => {
       db.logoUrl = document.getElementById("logoUrlIn").value.trim();
       db.showTitle = document.getElementById("showTitleChk").checked;
@@ -647,10 +687,29 @@
       db.tagline = document.getElementById("tagIn").value.trim();
       db.aboutText = document.getElementById("aboutIn").value;
       db.editorLine = document.getElementById("editorIn").value;
-      saveDb(); applyTheme(); renderStudio();
+      saveDb(); applyTheme(); renderStudio("সেভ হয়েছে।");
     };
-    window.setSlotColor = hex => { db.colors[db.colorSlot] = hex; saveDb(); applyTheme(); renderStudio(); };
-    window.resetTheme = () => { db.colors = Object.assign({}, DEFAULT_DB.colors); db.font = DEFAULT_DB.font; db.size = DEFAULT_DB.size; saveDb(); applyTheme(); renderStudio(); };
+    window.setSlotColor = hex => {
+      db.colors[db.colorSlot] = hex;
+      saveDb(); applyTheme(); renderStudio("রঙ সেভ হয়েছে।");
+    };
+    window.saveColorsPane = () => {
+      const picker = document.getElementById("pickColor");
+      const fontSel = document.getElementById("fontSel");
+      const sizeRange = document.getElementById("sizeRange");
+      if (picker) db.colors[db.colorSlot] = picker.value;
+      if (fontSel) db.font = fontSel.value;
+      if (sizeRange) db.size = Number(sizeRange.value);
+      const ok = saveDb();
+      applyTheme();
+      renderStudio(ok ? "পরিবর্তন সেভ হয়েছে।" : "স্টোরেজে সেভ করা যায়নি।");
+    };
+    window.resetTheme = () => {
+      db.colors = Object.assign({}, DEFAULT_DB.colors);
+      db.font = DEFAULT_DB.font;
+      db.size = DEFAULT_DB.size;
+      saveDb(); applyTheme(); renderStudio("ডিফল্ট থিম সেভ হয়েছে।");
+    };
     window.saveCats = () => {
       const list = document.getElementById("catsIn").value.split(",").map(s => s.trim()).filter(Boolean);
       db.categories = ["সব", ...(list.length ? list : ["কবিতা","গদ্য","প্রবন্ধ"])];
@@ -667,19 +726,31 @@
       try {
         const data = JSON.parse(await f.text());
         db = Object.assign(cloneDef(), data, { colors: Object.assign({}, DEFAULT_DB.colors, data.colors || {}) });
-        saveDb(); renderAll(); renderStudio();
+        saveDb(); renderAll(); renderStudio("JSON লোড হয়েছে।");
       } catch (_) { alert("সঠিক JSON নয়।"); }
     };
-    window.resetAllDb = () => { db = cloneDef(); saveDb(); renderAll(); renderStudio(); };
+    window.resetAllDb = () => { db = cloneDef(); saveDb(); renderAll(); renderStudio("সব রিসেট হয়েছে।"); };
 
-    function openStudio() { document.getElementById("studioDrawer").classList.add("open"); renderStudio(); }
-    function closeStudio() { document.getElementById("studioDrawer").classList.remove("open"); }
+    const navDrawer = document.getElementById("navDrawer");
+    const studioDrawer = document.getElementById("studioDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+
+    function syncBackdrop() {
+      backdrop.classList.toggle("open", navDrawer.classList.contains("open") || studioDrawer.classList.contains("open"));
+    }
+    function openNav() { studioDrawer.classList.remove("open"); navDrawer.classList.add("open"); syncBackdrop(); }
+    function closeNav() { navDrawer.classList.remove("open"); syncBackdrop(); }
+    function openStudio() { navDrawer.classList.remove("open"); studioDrawer.classList.add("open"); syncBackdrop(); renderStudio(); }
+    function closeStudio() { studioDrawer.classList.remove("open"); syncBackdrop(); }
 
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function escAttr(s) { return esc(s); }
 
+    document.getElementById("openNavBtn").onclick = openNav;
+    document.getElementById("closeNavBtn").onclick = closeNav;
     document.getElementById("openStudioBtn").onclick = openStudio;
     document.getElementById("closeStudioBtn").onclick = closeStudio;
+    backdrop.onclick = () => { closeNav(); closeStudio(); };
     document.getElementById("newPostBtn").onclick = () => editPost("");
     document.getElementById("goHomeLogo").onclick = goHome;
     document.getElementById("homeBtn").onclick = goHome;
