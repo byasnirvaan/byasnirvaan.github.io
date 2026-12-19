@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ব্যাসনির্বাণ — ছোটকাগজ</title>
+  <title>ব্যাসনির্বাণ — লিটল ম্যাগাজিন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f1e8;
-      --paper: #fcfaf5;
-      --ink: #1e1c1a;
-      --muted: #5c564f;
-      --accent: #7f2b22;
-      --border: #ddd4c4;
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --ink: #1b1b1b;
+      --muted: #5c5a55;
+      --accent: #8a231c;
+      --border: #e2ddd3;
+      --bar: #151515;
+      --bar-ink: #f7f5f0;
       --font: "SolaimanLipi", "Noto Serif Bengali", serif;
       --size: 18px;
-      --radius: 6px;
+      --radius: 4px;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,251 +30,665 @@
       font-size: var(--size);
       line-height: 1.85;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 64px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Top utility strip */
+    .strip { background: var(--bar); color: var(--bar-ink); font-size: 13px; }
+    .strip-in {
+      max-width: 980px; margin: 0 auto; padding: 8px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .strip-btn {
+      background: transparent; color: var(--bar-ink); border: 1px solid rgba(255,255,255,.28);
+      padding: 4px 10px; border-radius: var(--radius); font-family: inherit; font-size: 12px; cursor: pointer;
+    }
+    .strip-btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Centered Logo Header (Bindu-style) */
+    .brand-header {
       background: var(--paper); border-bottom: 1px solid var(--border);
+      padding: 24px 16px 14px; text-align: center;
     }
-    .topbar-in {
-      max-width: 960px; margin: 0 auto; padding: 10px 18px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    .logo-wrap {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
     }
-    .btn {
-      background: var(--paper); color: var(--ink); border: 1px solid var(--border);
-      padding: 7px 13px; border-radius: var(--radius); font-family: inherit; font-size: 14px; cursor: pointer;
+    .logo-wrap img { max-height: 78px; max-width: 280px; object-fit: contain; display: block; }
+    .logo-mark {
+      width: 56px; height: 56px; border-radius: 999px; border: 2px solid var(--accent);
+      display: grid; place-items: center; font-weight: 700; font-size: 22px; color: var(--accent);
+      background: var(--bg);
     }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .masthead { padding: 30px 0 18px; border-bottom: 1px solid var(--border); }
-    .masthead h1 { margin: 0; font-size: 42px; color: var(--ink); }
-    .tagline { margin: 6px 0 16px; color: var(--muted); }
-    .tabs { display: flex; gap: 16px; overflow-x: auto; margin-top: 14px; border-bottom: 1px solid var(--border); }
-    .tab {
-      background: none; border: none; border-bottom: 2px solid transparent;
-      padding: 10px 2px; font-family: inherit; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap;
+    .brand-title { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink); }
+    .brand-tag { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Nav & Search */
+    .nav-row {
+      max-width: 980px; margin: 14px auto 0; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; gap: 14px; align-items: center; overflow-x: auto;
     }
-    .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 22px; }
+    .nav-item {
+      background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 2px;
+      font-family: inherit; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap;
+    }
+    .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+    .search-bar {
+      max-width: 980px; margin: 14px auto 0; display: flex; gap: 8px; padding: 0 16px;
+    }
+    .search-bar input {
+      flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--paper); color: var(--ink); font-family: inherit; font-size: 15px;
+    }
+
+    /* Main container */
+    .wrap { max-width: 980px; margin: 22px auto 64px; padding: 0 16px; }
+    .feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
     .card {
       background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
     }
-    .card h2 { margin: 0; font-size: 22px; }
-    .muted { color: var(--muted); font-size: 14px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .cat-pill { color: var(--accent); font-weight: 700; font-size: 12px; }
+    .card h2 { margin: 0; font-size: 22px; line-height: 1.35; cursor: pointer; }
+    .card h2:hover { color: var(--accent); }
+    .btn {
+      background: var(--paper); color: var(--ink); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: var(--radius); font-family: inherit; font-size: 14px; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Settings Drawer: always high-contrast */
+    /* Article Reader View */
+    .article-view {
+      background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .article-body { white-space: pre-line; font-size: calc(var(--size) * 1.05); margin: 20px 0 28px; }
+    .share-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .related { margin-top: 26px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+    /* Comments & Replies */
+    .comments-box { margin-top: 28px; }
+    .comment-item {
+      border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius);
+      padding: 12px 14px; margin-top: 10px;
+    }
+    .reply-item {
+      margin-left: 18px; margin-top: 8px; padding: 10px 12px;
+      border-left: 3px solid var(--accent); background: var(--paper);
+    }
+
+    /* Footer blocks (Bindu-inspired) */
+    .footer-band { background: var(--paper); border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 16px; }
+    .footer-in { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); cursor: pointer; }
+
+    /* Studio Drawer (always readable) */
     .drawer {
-      position: fixed; top: 0; right: -420px; width: min(390px, 100vw); height: 100vh;
-      background: #fcfaf5; color: #1e1c1a; border-left: 1px solid #cfc5b4;
-      box-shadow: -8px 0 28px rgba(0,0,0,.16); z-index: 60; transition: right .2s ease;
+      position: fixed; top: 0; right: -440px; width: min(420px, 100vw); height: 100vh;
+      background: #ffffff; color: #1b1b1b; border-left: 1px solid #d5cfc4;
+      box-shadow: -10px 0 30px rgba(0,0,0,.18); z-index: 90; transition: right .2s ease;
       display: flex; flex-direction: column;
     }
     .drawer.open { right: 0; }
-    .drawer-top {
-      background: #1e1c1a; color: #fff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .drawer-top button { background: #fff; color: #1e1c1a; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
-    .drawer-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-    .box { display: flex; flex-direction: column; gap: 6px; }
-    .box label { font-size: 13px; font-weight: 700; color: #1e1c1a; }
-    .box input, .box select, .box textarea {
-      width: 100%; padding: 8px 10px; border: 1px solid #c9c0b0; border-radius: 6px;
-      background: #fff; color: #1e1c1a; font-family: inherit; font-size: 14px;
+    .drawer-top { background: #151515; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-tabs { display: flex; gap: 4px; padding: 8px 12px; background: #f2efe9; border-bottom: 1px solid #ddd6c9; overflow-x: auto; }
+    .d-tab { border: 1px solid #d5cfc4; background: #fff; color: #1b1b1b; padding: 5px 9px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+    .d-tab.active { background: #8a231c; color: #fff; border-color: #8a231c; }
+    .drawer-body { padding: 14px 16px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: #1b1b1b; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cfc8bc; border-radius: 4px;
+      background: #fff; color: #1b1b1b; font-family: inherit; font-size: 14px;
     }
     .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-    .sw { height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); cursor: pointer; }
+    .sw { height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,.22); cursor: pointer; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      width: min(640px, 100%); max-height: 86vh; overflow-y: auto;
-      background: #fcfaf5; color: #1e1c1a; border-radius: 8px; padding: 20px; border: 1px solid #cfc5b4;
-    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-in">
-      <span class="muted" id="metaText">প্রতিষ্ঠা: ২০২৬ • byasnirvaan</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn primary" id="openWrite">+ নতুন লেখা</button>
-        <button class="btn" id="openSettings">সেটিংস</button>
+  <div class="strip">
+    <div class="strip-in">
+      <div id="stripMeta">প্রতিষ্ঠা: ২০২৬ • মোট পাঠ: ০</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="strip-btn accent" id="newPostBtn">+ নতুন লেখা</button>
+        <button class="strip-btn" id="openStudioBtn">এডিট ও স্টুডিও</button>
       </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="masthead">
-      <h1 id="siteTitle">ব্যাসনির্বাণ</h1>
-      <p class="tagline" id="siteTagline">কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="searchBox" placeholder="লেখা বা লেখক খুঁজুন..." style="flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);color:var(--ink);font-family:inherit;" />
-        <button class="btn" id="exportBtn">JSON সেভ</button>
-        <button class="btn" id="importBtn">JSON লোড</button>
-        <input type="file" id="importFile" accept=".json" hidden />
-      </div>
-      <nav class="tabs" id="tabs"></nav>
-    </section>
-    <section class="grid" id="grid"></section>
-  </main>
-
-  <aside class="drawer" id="drawer">
-    <div class="drawer-top">
-      <strong>সব সেটিংস</strong>
-      <button id="closeSettings">বন্ধ</button>
-    </div>
-    <div class="drawer-body">
-      <div class="box">
-        <label>পত্রিকার নাম</label>
-        <input id="inTitle" />
-      </div>
-      <div class="box">
-        <label>ট্যাগলাইন</label>
-        <input id="inTagline" />
-      </div>
-      <div class="box">
-        <label>ফন্ট</label>
-        <select id="inFont">
-          <option value='"SolaimanLipi", "Noto Serif Bengali", serif'>সোলায়মানলিপি</option>
-          <option value='"Noto Serif Bengali", serif'>নোটো সেরিফ বাংলা</option>
-          <option value='"Hind Siliguri", sans-serif'>হিন্দ শিলিগুড়ি</option>
-          <option value='"Anek Bangla", sans-serif'>অনেক বাংলা</option>
-        </select>
-      </div>
-      <div class="box">
-        <label>লেখার সাইজ: <span id="sizeLbl">18px</span></label>
-        <input type="range" id="inSize" min="15" max="24" value="18" />
-      </div>
-      <div class="box">
-        <label>কোন জায়গার রঙ বদলাবেন?</label>
-        <select id="inSlot">
-          <option value="--bg">পেইজ ব্যাকগ্রাউন্ড</option>
-          <option value="--paper">কার্ড / টপবার</option>
-          <option value="--ink">মূল লেখা ও শিরোনাম</option>
-          <option value="--muted">সাব-টেক্সট</option>
-          <option value="--accent">অ্যাকসেন্ট / বাটন</option>
-          <option value="--border">বর্ডার</option>
-        </select>
-      </div>
-      <div class="swatches" id="swatches"></div>
-      <div class="row2">
-        <input type="color" id="inPicker" value="#7f2b22" style="width:100%;height:36px;" />
-        <button class="btn" id="resetBtn">রিসেট</button>
-      </div>
-      <div class="box">
-        <label>বিভাগগুলো (কমা দিয়ে লিখুন)</label>
-        <input id="inCats" />
-      </div>
-      <button class="btn primary" id="saveSettings">সেভ করুন</button>
-    </div>
-  </aside>
-
-  <div class="modal-bg" id="modalBg">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:12px;">
-        <strong id="modalTitle">লেখা</strong>
-        <button class="btn" id="closeModal">✕</button>
-      </div>
-      <div id="modalBody"></div>
     </div>
   </div>
 
+  <header class="brand-header">
+    <div class="logo-wrap" id="goHomeLogo" title="হোমে ফিরুন">
+      <img id="brandLogoImg" style="display:none;" alt="লোগো" />
+      <div class="logo-mark" id="brandLogoMark">ব</div>
+      <h1 class="brand-title" id="brandTitle" style="display:none;">ব্যাসনির্বাণ</h1>
+      <p class="brand-tag" id="brandTag" style="display:none;">লিটল ম্যাগাজিন</p>
+    </div>
+
+    <nav class="nav-row" id="navTabs"></nav>
+  </header>
+
+  <div class="search-bar">
+    <input id="searchInput" type="search" placeholder="সন্ধান করুন — লেখা, লেখক বা বিষয়..." />
+    <button class="btn" id="homeBtn">নীড়</button>
+  </div>
+
+  <main class="wrap" id="mainArea"></main>
+
+  <footer class="footer-band">
+    <div class="footer-in">
+      <div>
+        <strong id="aboutHeading">আমাদের অবস্থান</strong>
+        <p class="meta" id="aboutText">স্বাধীন, স্বতন্ত্র ও প্রতিষ্ঠানবিরোধী শিল্প-সাহিত্য-সংস্কৃতিবিষয়ক ছোটকাগজ।</p>
+        <p class="meta" id="editorLine">সম্পাদক: অনিমেষ প্রাচ্য</p>
+      </div>
+      <div>
+        <strong>বিভাগ ও ট্যাগ</strong>
+        <div class="tags" id="footerTags"></div>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="drawer" id="studioDrawer">
+    <div class="drawer-top">
+      <strong>সাইট এডিট ও স্টুডিও</strong>
+      <button class="strip-btn" id="closeStudioBtn">বন্ধ</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="d-tab active" data-pane="brand">লোগো ও নাম</button>
+      <button class="d-tab" data-pane="colors">রঙ ও ফন্ট</button>
+      <button class="d-tab" data-pane="content">বিভাগ ও লেখা</button>
+      <button class="d-tab" data-pane="stats">ভিজিট ও কমেন্ট</button>
+      <button class="d-tab" data-pane="backup">JSON</button>
+    </div>
+    <div class="drawer-body" id="studioBody"></div>
+  </aside>
+
   <script>
-    const KEY = "byasnirvaan_simple_v1";
-    const COLORS = [
-      "#fcfaf5","#f5f1e8","#e6dcc8","#1e1c1a","#7f2b22","#a44232",
+    const KEY = "byasnirvaan_bindu_v1";
+    const PALETTE = [
+      "#ffffff","#f6f4ef","#e7e1d5","#1b1b1b","#8a231c","#a84332",
       "#962a4b","#5a1e28","#26473b","#496953","#686e5a","#1a312b",
       "#1d3557","#264653","#5b758c","#2a57b8","#a87e00","#ab5f1c",
       "#c25730","#4a2c5a","#6b5878","#7c7268"
     ];
-    const DEF = {
+
+    const DEFAULT_DB = {
+      logoUrl: "",
+      showTitle: false,
       title: "ব্যাসনির্বাণ",
-      tagline: "কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।",
+      showTag: false,
+      tagline: "লিটল ম্যাগাজিন",
+      established: "২০২৬",
+      aboutHeading: "আমাদের অবস্থান",
+      aboutText: "স্বাধীন, স্বতন্ত্র ও প্রতিষ্ঠানবিরোধী শিল্প-সাহিত্য-সংস্কৃতিবিষয়ক ছোটকাগজ।",
+      editorLine: "সম্পাদক: অনিমেষ প্রাচ্য",
       font: '"SolaimanLipi", "Noto Serif Bengali", serif',
       size: 18,
-      colors: { "--bg":"#f5f1e8","--paper":"#fcfaf5","--ink":"#1e1c1a","--muted":"#5c564f","--accent":"#7f2b22","--border":"#ddd4c4" },
-      cats: ["সব","কবিতা","মুক্তগদ্য","গল্প","প্রবন্ধ","অনুবাদ","সাক্ষাৎকার"],
+      colors: {
+        "--bg": "#f6f4ef",
+        "--paper": "#ffffff",
+        "--ink": "#1b1b1b",
+        "--muted": "#5c5a55",
+        "--accent": "#8a231c",
+        "--border": "#e2ddd3",
+        "--bar": "#151515"
+      },
+      colorSlot: "--accent",
+      categories: ["সব","কবিতা","গদ্য","গল্প","প্রবন্ধ","মুক্তগদ্য","অনুবাদ","সাক্ষাৎকার","বিশেষ সংখ্যা","ই-বুক"],
       activeCat: "সব",
-      posts: [{ id:"1", title:"প্রথম সংখ্যা", author:"অনিমেষ প্রাচ্য", cat:"কবিতা", body:"শব্দের ভেতর যে নীরবতা জমে থাকে,\nতা কোনো অভিধানে ধরা পড়ে না।" }]
+      activePostId: null,
+      posts: [
+        {
+          id: "p1",
+          title: "কবি বিনয় মজুমদার স্মরণে — পাঠের নোট",
+          author: "অনিমেষ প্রাচ্য",
+          date: "১৯ ডিসেম্বর, ২০২৬",
+          category: "প্রবন্ধ",
+          excerpt: "গণিতের যুক্তি, প্রেমের নিবিড়তা ও নিঃসঙ্গতার ভেতর দিয়ে বাংলা কবিতার স্বতন্ত্র ভূগোল।",
+          body: "বাঙলা কবিতার ইতিহাসে নিঃসঙ্গতার নির্মাণ কখনোই সহজ নয়।\nপ্রতিটি পঙ্‌ক্তিতে যে অস্থিরতা ও শুদ্ধতা জমা থাকে, ছোটকাগজ সেই জায়গাটুকু আগলে রাখে।",
+          likes: 12,
+          views: 48,
+          comments: [
+            { id: "c1", name: "রুবাব", text: "খুব শান্ত ও গভীর পাঠ।", time: "আজ", replies: [{ id: "r1", name: "সম্পাদক", text: "ধন্যবাদ, যুক্ত থাকার জন্য।", time: "আজ" }] }
+          ]
+        },
+        {
+          id: "p2",
+          title: "একগুচ্ছ কবিতা: কাগজ ও কালি",
+          author: "ব্যাসনির্বাণ ডেস্ক",
+          date: "১৮ ডিসেম্বর, ২০২৬",
+          category: "কবিতা",
+          excerpt: "পুরোনো মলাটের ভাঁজে লুকিয়ে থাকা কয়েকটি অপ্রকাশিত পঙ্‌ক্তি।",
+          body: "রাতের আলো নিভে গেলে\nদেয়ালের ছায়াও কথা বলে।\nআমরা কেবল চিহ্ন রাখি\nভবিষ্যতের পাঠকের জন্য।",
+          likes: 7,
+          views: 29,
+          comments: []
+        }
+      ],
+      visits: [
+        { time: "আজ", page: "হোম", device: "মোবাইল" }
+      ],
+      studioPane: "brand"
     };
-    let db = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(DEF);
-    const save = () => localStorage.setItem(KEY, JSON.stringify(db));
 
-    function renderAll() {
-      const r = document.documentElement;
-      Object.entries(db.colors).forEach(([k,v]) => r.style.setProperty(k,v));
-      r.style.setProperty("--font", db.font);
-      r.style.setProperty("--size", db.size + "px");
-      document.title = db.title + " — ছোটকাগজ";
-      siteTitle.textContent = db.title;
-      siteTagline.textContent = db.tagline;
-
-      inTitle.value = db.title;
-      inTagline.value = db.tagline;
-      inFont.value = db.font;
-      inSize.value = db.size;
-      sizeLbl.textContent = db.size + "px";
-      inCats.value = db.cats.filter(c=>c!=="সব").join(", ");
-      inPicker.value = db.colors[inSlot.value] || "#7f2b22";
-
-      tabs.innerHTML = "";
-      db.cats.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "tab" + (db.activeCat===c?" active":"");
-        b.textContent = c;
-        b.onclick = () => { db.activeCat = c; save(); renderAll(); };
-        tabs.appendChild(b);
-      });
-
-      const q = searchBox.value.trim().toLowerCase();
-      const list = db.posts.filter(p => (db.activeCat==="সব"||p.cat===db.activeCat) && (!q||p.title.toLowerCase().includes(q)||p.author.toLowerCase().includes(q)));
-      grid.innerHTML = list.map(p => `
-        <article class="card">
-          <div class="muted">${p.cat} • ${p.author}</div>
-          <h2>${p.title}</h2>
-          <div style="white-space:pre-line">${p.body.slice(0,120)}</div>
-          <div style="display:flex;gap:8px;margin-top:auto;">
-            <button class="btn" onclick="readPost('${p.id}')">পড়ুন</button>
-            <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
-          </div>
-        </article>
-      `).join("") || `<p class="muted">কোনো লেখা নেই।</p>`;
+    function cloneDef() {
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
     }
 
-    window.readPost = id => {
-      const p = db.posts.find(x=>x.id===id); if(!p) return;
-      modalTitle.textContent = p.title;
-      modalBody.innerHTML = `<div class="muted" style="margin-bottom:10px">${p.author} • ${p.cat}</div><div style="white-space:pre-line">${p.body}</div>`;
-      modalBg.classList.add("open");
+    let db = cloneDef();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (saved && typeof saved === "object") {
+        db = Object.assign(cloneDef(), saved, {
+          colors: Object.assign({}, DEFAULT_DB.colors, saved.colors || {}),
+          categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : DEFAULT_DB.categories.slice(),
+          posts: Array.isArray(saved.posts) ? saved.posts : DEFAULT_DB.posts.slice(),
+          visits: Array.isArray(saved.visits) ? saved.visits : []
+        });
+      }
+    } catch (_) {}
+
+    function saveDb() {
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (_) {}
+    }
+
+    function recordVisit(pageLabel) {
+      const dev = /Mobi|Android/i.test(navigator.userAgent) ? "মোবাইল" : "ডেস্কটপ";
+      db.visits.unshift({ time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }), page: pageLabel, device: dev });
+      db.visits = db.visits.slice(0, 40);
+      saveDb();
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      Object.entries(db.colors).forEach(([k, v]) => root.style.setProperty(k, v));
+      root.style.setProperty("--font", db.font);
+      root.style.setProperty("--size", db.size + "px");
+
+      const img = document.getElementById("brandLogoImg");
+      const mark = document.getElementById("brandLogoMark");
+      const titleEl = document.getElementById("brandTitle");
+      const tagEl = document.getElementById("brandTag");
+
+      if (db.logoUrl) {
+        img.src = db.logoUrl;
+        img.style.display = "block";
+        mark.style.display = "none";
+      } else {
+        img.style.display = "none";
+        mark.style.display = "grid";
+        mark.textContent = (db.title || "ব").trim().slice(0, 1);
+      }
+
+      titleEl.textContent = db.title;
+      titleEl.style.display = db.showTitle ? "block" : "none";
+      tagEl.textContent = db.tagline;
+      tagEl.style.display = db.showTag ? "block" : "none";
+      document.title = `${db.title} — লিটল ম্যাগাজিন`;
+
+      document.getElementById("aboutHeading").textContent = db.aboutHeading;
+      document.getElementById("aboutText").textContent = db.aboutText;
+      document.getElementById("editorLine").textContent = db.editorLine;
+
+      const totalViews = db.posts.reduce((s, p) => s + (Number(p.views) || 0), 0);
+      document.getElementById("stripMeta").textContent = `প্রতিষ্ঠা: ${db.established} • মোট পাঠ: ${totalViews} • ভিজিট: ${db.visits.length}`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("navTabs");
+      nav.innerHTML = "";
+      db.categories.forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "nav-item" + (db.activeCat === cat && !db.activePostId ? " active" : "");
+        b.textContent = cat;
+        b.onclick = () => { db.activePostId = null; db.activeCat = cat; saveDb(); renderAll(); };
+        nav.appendChild(b);
+      });
+
+      const tags = document.getElementById("footerTags");
+      tags.innerHTML = db.categories.filter(c => c !== "সব").map(c =>
+        `<span class="tag" onclick="pickCat('${esc(c)}')">${esc(c)}</span>`
+      ).join("");
+    }
+
+    window.pickCat = c => { db.activePostId = null; db.activeCat = c; saveDb(); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    function renderMain() {
+      const area = document.getElementById("mainArea");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      if (db.activePostId) {
+        const post = db.posts.find(p => p.id === db.activePostId);
+        if (post) {
+          const related = db.posts.filter(p => p.id !== post.id).slice(0, 3);
+          const shareUrl = location.href;
+          area.innerHTML = `
+            <article class="article-view">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button class="btn" onclick="goHome()">← সব লেখা</button>
+                <button class="btn" onclick="editPost('${post.id}')">এডিট</button>
+              </div>
+              <div class="cat-pill">${esc(post.category)}</div>
+              <h1 style="margin:6px 0 8px;font-size:32px;line-height:1.3;">${esc(post.title)}</h1>
+              <div class="meta">${esc(post.author)} • ${esc(post.date)} • পাঠ: ${post.views}</div>
+              <div class="article-body">${esc(post.body)}</div>
+
+              <div class="share-bar">
+                <button class="btn primary" onclick="likePost('${post.id}')">♥ লাইক (${post.likes})</button>
+                <button class="btn" onclick="copyLink('${esc(shareUrl)}')">লিংক কপি</button>
+                <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">Facebook</a>
+              </div>
+
+              <div class="comments-box">
+                <h3 style="margin:0 0 10px;">মন্তব্য ও আলোচনা (${post.comments.length})</h3>
+                <div class="row2">
+                  <input id="cName" placeholder="আপনার নাম" style="padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);font-family:inherit;" />
+                  <button class="btn primary" onclick="addComment('${post.id}')">মন্তব্য প্রকাশ করুন</button>
+                </div>
+                <textarea id="cText" rows="3" placeholder="লেখাটি নিয়ে আপনার মতামত..." style="width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);font-family:inherit;"></textarea>
+                <div id="commentList">
+                  ${post.comments.map(c => `
+                    <div class="comment-item">
+                      <div style="display:flex;justify-content:space-between;gap:8px;">
+                        <strong>${esc(c.name)}</strong>
+                        <span class="meta">${esc(c.time)}</span>
+                      </div>
+                      <div style="margin-top:4px;">${esc(c.text)}</div>
+                      <div style="margin-top:8px;display:flex;gap:6px;">
+                        <button class="btn" onclick="replyComment('${post.id}','${c.id}')">রিপ্লাই</button>
+                        <button class="btn" onclick="delComment('${post.id}','${c.id}')">মুছুন</button>
+                      </div>
+                      ${(c.replies || []).map(r => `
+                        <div class="reply-item">
+                          <strong>${esc(r.name)}</strong> <span class="meta">• ${esc(r.time)}</span>
+                          <div>${esc(r.text)}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="related">
+                <h3>এই লেখাগুলিও পড়ুন</h3>
+                <div class="related-grid">
+                  ${related.map(r => `
+                    <div class="card" onclick="openPost('${r.id}')" style="cursor:pointer;">
+                      <div class="cat-pill">${esc(r.category)}</div>
+                      <strong style="font-size:17px;">${esc(r.title)}</strong>
+                      <span class="meta">${esc(r.author)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </article>
+          `;
+          return;
+        }
+      }
+
+      const list = db.posts.filter(p =>
+        (db.activeCat === "সব" || p.category === db.activeCat) &&
+        (!q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.body.toLowerCase().includes(q))
+      );
+
+      area.innerHTML = `<div class="feed">${
+        list.map(p => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="cat-pill">${esc(p.category)}</span>
+              <span class="meta">♥ ${p.likes} • পাঠ ${p.views}</span>
+            </div>
+            <h2 onclick="openPost('${p.id}')">${esc(p.title)}</h2>
+            <div class="meta">${esc(p.author)} • ${esc(p.date)}</div>
+            <p style="margin:0;color:var(--muted);">${esc(p.excerpt)}</p>
+            <div style="display:flex;gap:8px;margin-top:auto;">
+              <button class="btn primary" onclick="openPost('${p.id}')">পড়ুন</button>
+              <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
+            </div>
+          </article>
+        `).join("") || `<p class="meta">এই বিভাগে কোনো লেখা নেই।</p>`
+      }</div>`;
+    }
+
+    window.goHome = () => { db.activePostId = null; saveDb(); renderAll(); };
+    window.openPost = id => {
+      const p = db.posts.find(x => x.id === id);
+      if (!p) return;
+      p.views = (Number(p.views) || 0) + 1;
+      db.activePostId = id;
+      recordVisit(p.title);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
+    window.likePost = id => {
+      const p = db.posts.find(x => x.id === id);
+      if (!p) return;
+      p.likes = (Number(p.likes) || 0) + 1;
+      saveDb(); renderMain();
+    };
+    window.copyLink = url => {
+      navigator.clipboard?.writeText(url);
+      alert("লিংক কপি হয়েছে।");
+    };
+    window.addComment = id => {
+      const p = db.posts.find(x => x.id === id);
+      const name = (document.getElementById("cName").value || "পাঠক").trim();
+      const text = (document.getElementById("cText").value || "").trim();
+      if (!p || !text) return;
+      p.comments.unshift({ id: "c_" + Date.now(), name, text, time: "এখনই", replies: [] });
+      saveDb(); renderMain();
+    };
+    window.replyComment = (pid, cid) => {
+      const replyText = prompt("রিপ্লাই লিখুন:");
+      if (!replyText) return;
+      const p = db.posts.find(x => x.id === pid);
+      const c = p?.comments.find(x => x.id === cid);
+      if (!c) return;
+      c.replies = c.replies || [];
+      c.replies.push({ id: "r_" + Date.now(), name: "সম্পাদক", text: replyText.trim(), time: "এখনই" });
+      saveDb(); renderMain();
+    };
+    window.delComment = (pid, cid) => {
+      const p = db.posts.find(x => x.id === pid);
+      if (!p) return;
+      p.comments = p.comments.filter(x => x.id !== cid);
+      saveDb(); renderMain();
+    };
+
     window.editPost = id => {
-      const p = db.posts.find(x=>x.id===id) || {id:"",title:"",author:"অনিমেষ প্রাচ্য",cat:db.cats[1]||"কবিতা",body:""};
-      modalTitle.textContent = p.id ? "লেখা এডিট" : "নতুন লেখা";
-      modalBody.innerHTML = `
-        <div class="box"><label>শিরোনাম</label><input id="epTitle" value="${p.title.replace(/"/g,'&quot;')}"></div>
-        <div class="box" style="margin-top:8px"><label>লেখক</label><input id="epAuthor" value="${p.author.replace(/"/g,'&quot;')}"></div>
-        <div class="box" style="margin-top:8px"><label>বিভাগ</label><select id="epCat">${db.cats.filter(c=>c!=="সব").map(c=>`<option ${c===p.cat?"selected":""}>${c}</option>`).join("")}</select></div>
-        <div class="box" style="margin-top:8px"><label>লেখা</label><textarea id="epBody" rows="7">${p.body}</textarea></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
-          ${p.id?`<button class="btn" onclick="delPost('${p.id}')">মুছুন</button>`:""}
-          <button class="btn primary" onclick="savePost('${p.id}')">সেভ</button>
-        </div>`;
-      modalBg.classList.add("open");
+      const existing = db.posts.find(x => x.id === id);
+      db.studioPane = "content";
+      openStudio();
+      const body = document.getElementById("studioBody");
+      const p = existing || { id: "", title: "", author: "অনিমেষ প্রাচ্য", category: db.categories[1] || "কবিতা", excerpt: "", body: "", likes: 0, views: 0, comments: [] };
+      body.innerHTML = `
+        <div class="field"><label>শিরোনাম</label><input id="epTitle" value="${escAttr(p.title)}"></div>
+        <div class="field"><label>লেখক</label><input id="epAuthor" value="${escAttr(p.author)}"></div>
+        <div class="field"><label>বিভাগ</label><select id="epCat">${db.categories.filter(c=>c!=="সব").map(c=>`<option ${c===p.category?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+        <div class="field"><label>সংক্ষিপ্ত ভূমিকা</label><input id="epExcerpt" value="${escAttr(p.excerpt)}"></div>
+        <div class="field"><label>মূল লেখা</label><textarea id="epBody" rows="8">${esc(p.body)}</textarea></div>
+        <div class="row2">
+          ${p.id ? `<button class="btn" onclick="deletePost('${p.id}')">মুছুন</button>` : `<span></span>`}
+          <button class="btn primary" onclick="savePost('${p.id}')">সংরক্ষণ</button>
+        </div>
+      `;
     };
     window.savePost = id => {
-      const item = { id:id||String(Date.now()), title:epTitle.value.trim()||"শিরোনামহীন", author:epAuthor.value.trim()||"অনিমেষ প্রাচ্য", cat:epCat.value, body:epBody.value };
-      db.posts = id ? db.posts.map(x=>x.id===id?item:x) : [item,...db.posts];
-      save(); modalBg.classList.remove("open"); renderAll();
+      const title = document.getElementById("epTitle").value.trim() || "শিরোনামহীন";
+      const author = document.getElementById("epAuthor").value.trim() || "অনিমেষ প্রাচ্য";
+      const category = document.getElementById("epCat").value;
+      const bodyText = document.getElementById("epBody").value;
+      const excerpt = document.getElementById("epExcerpt").value.trim() || bodyText.trim().slice(0, 110);
+      if (id) {
+        db.posts = db.posts.map(p => p.id === id ? Object.assign({}, p, { title, author, category, excerpt, body: bodyText }) : p);
+      } else {
+        db.posts.unshift({ id: "p_" + Date.now(), title, author, category, excerpt, body: bodyText, date: "আজ", likes: 0, views: 0, comments: [] });
+      }
+      saveDb(); renderStudio(); renderAll();
     };
-    window.delPost = id => { db.posts = db.posts.filter(x=>x.id!==id); save(); modalBg.classList.remove("open"); renderAll(); };
+    window.deletePost = id => {
+      db.posts = db.posts.filter(p => p.id !== id);
+      if (db.activePostId === id) db.activePostId = null;
+      saveDb(); renderStudio(); renderAll();
+    };
 
-    COLORS.forEach(hex => {
-      const b = document.createElement("button");
-      b.className = "sw"; b.style.background = hex;
-      b.onclick = () => { db.colors[inSlot.value] = hex; save(); renderAll(); };
-      swatches.appendChild(b);
-    });
-    inPicker.oninput = e => { db.colors[inSlot.value] = e
+    function renderStudio() {
+      document.querySelectorAll(".d-tab").forEach(t => t.classList.toggle("active", t.dataset.pane === db.studioPane));
+      const box = document.getElementById("studioBody");
+
+      if (db.studioPane === "brand") {
+        box.innerHTML = `
+          <div class="field">
+            <label>লোগো আপলোড (ফাইল)</label>
+            <input type="file" id="logoFile" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>অথবা লোগো লিংক (URL)</label>
+            <input id="logoUrlIn" value="${escAttr(db.logoUrl)}" placeholder="https://..." />
+          </div>
+          <label style="font-size:13px;"><input type="checkbox" id="showTitleChk" ${db.showTitle ? "checked" : ""}> লোগোর নিচে নাম দেখান</label>
+          <div class="field"><label>পত্রিকার নাম</label><input id="titleIn" value="${escAttr(db.title)}" /></div>
+          <label style="font-size:13px;"><input type="checkbox" id="showTagChk" ${db.showTag ? "checked" : ""}> ট্যাগলাইন দেখান</label>
+          <div class="field"><label>ট্যাগলাইন</label><input id="tagIn" value="${escAttr(db.tagline)}" /></div>
+          <div class="field"><label>ফুটার পরিচিতি</label><textarea id="aboutIn" rows="3">${esc(db.aboutText)}</textarea></div>
+          <div class="field"><label>সম্পাদক লাইন</label><input id="editorIn" value="${escAttr(db.editorLine)}" /></div>
+          <div class="row2">
+            <button class="btn" onclick="clearLogo()">লোগো সরান</button>
+            <button class="btn primary" onclick="saveBrand()">সেভ</button>
+          </div>
+        `;
+        document.getElementById("logoFile").onchange = async e => {
+          const f = e.target.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { db.logoUrl = r.result; saveDb(); applyTheme(); renderStudio(); };
+          r.readAsDataURL(f);
+        };
+      } else if (db.studioPane === "colors") {
+        box.innerHTML = `
+          <div class="field">
+            <label>কোথাকার রঙ বদলাবেন?</label>
+            <select id="slotSel">
+              <option value="--accent" ${db.colorSlot==="--accent"?"selected":""}>অ্যাকসেন্ট / লিংক</option>
+              <option value="--bg" ${db.colorSlot==="--bg"?"selected":""}>পেইজ ব্যাকগ্রাউন্ড</option>
+              <option value="--paper" ${db.colorSlot==="--paper"?"selected":""}>কার্ড / পাতার রঙ</option>
+              <option value="--ink" ${db.colorSlot==="--ink"?"selected":""}>মূল কালি</option>
+              <option value="--muted" ${db.colorSlot==="--muted"?"selected":""}>সাব-টেক্সট</option>
+              <option value="--border" ${db.colorSlot==="--border"?"selected":""}>বর্ডার</option>
+              <option value="--bar" ${db.colorSlot==="--bar"?"selected":""}>উপরের স্ট্রিপ</option>
+            </select>
+          </div>
+          <div class="swatches">
+            ${PALETTE.map(hex => `<button class="sw" style="background:${hex}" onclick="setSlotColor('${hex}')"></button>`).join("")}
+          </div>
+          <div class="row2">
+            <input type="color" id="pickColor" value="${escAttr(db.colors[db.colorSlot] || "#8a231c")}" style="width:100%;height:36px;" />
+            <button class="btn" onclick="resetTheme()">ডিফল্ট</button>
+          </div>
+          <div class="field">
+            <label>ফন্ট</label>
+            <select id="fontSel" onchange="db.font=this.value;saveDb();applyTheme();">
+              <option value='"SolaimanLipi", "Noto Serif Bengali", serif' ${db.font.includes("SolaimanLipi")?"selected":""}>সোলায়মানলিপি</option>
+              <option value='"Noto Serif Bengali", serif' ${db.font.includes("Noto Serif")?"selected":""}>নোটো সেরিফ বাংলা</option>
+              <option value='"Hind Siliguri", sans-serif' ${db.font.includes("Hind Siliguri")?"selected":""}>হিন্দ শিলিগুড়ি</option>
+              <option value='"Anek Bangla", sans-serif' ${db.font.includes("Anek Bangla")?"selected":""}>অনেক বাংলা</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>লেখার সাইজ: ${db.size}px</label>
+            <input type="range" min="15" max="24" value="${db.size}" oninput="db.size=Number(this.value);saveDb();applyTheme();renderStudio();" />
+          </div>
+        `;
+        document.getElementById("slotSel").onchange = e => { db.colorSlot = e.target.value; renderStudio(); };
+        document.getElementById("pickColor").oninput = e => setSlotColor(e.target.value);
+      } else if (db.studioPane === "content") {
+        box.innerHTML = `
+          <button class="btn primary" onclick="editPost('')">+ নতুন লেখা লিখুন</button>
+          <div class="field">
+            <label>বিভাগগুলো (কমা দিয়ে)</label>
+            <input id="catsIn" value="${escAttr(db.categories.filter(c=>c!=="সব").join(", "))}" />
+            <button class="btn" onclick="saveCats()">বিভাগ সেভ</button>
+          </div>
+          ${db.posts.map(p => `
+            <div class="comment-item">
+              <strong>${esc(p.title)}</strong> <span class="meta">(${esc(p.category)})</span>
+              <div style="margin-top:6px;display:flex;gap:6px;">
+                <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
+                <button class="btn" onclick="deletePost('${p.id}')">মুছুন</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (db.studioPane === "stats") {
+        box.innerHTML = `
+          <div class="meta">সাম্প্রতিক ভিজিট (${db.visits.length})</div>
+          ${db.visits.slice(0, 15).map(v => `<div class="comment-item"><strong>${esc(v.page)}</strong> • ${esc(v.device)} <span class="meta">(${esc(v.time)})</span></div>`).join("") || `<p class="meta">কোনো লগ নেই।</p>`}
+        `;
+      } else {
+        box.innerHTML = `
+          <button class="btn primary" onclick="exportJson()">JSON ডাউনলোড</button>
+          <input type="file" id="jsonFile" accept=".json" onchange="importJson(event)" />
+          <button class="btn" onclick="resetAllDb()">সব রিসেট</button>
+        `;
+      }
+    }
+
+    window.clearLogo = () => { db.logoUrl = ""; saveDb(); applyTheme(); renderStudio(); };
+    window.saveBrand = () => {
+      db.logoUrl = document.getElementById("logoUrlIn").value.trim();
+      db.showTitle = document.getElementById("showTitleChk").checked;
+      db.title = document.getElementById("titleIn").value.trim() || "ব্যাসনির্বাণ";
+      db.showTag = document.getElementById("showTagChk").checked;
+      db.tagline = document.getElementById("tagIn").value.trim();
+      db.aboutText = document.getElementById("aboutIn").value;
+      db.editorLine = document.getElementById("editorIn").value;
+      saveDb(); applyTheme(); renderStudio();
+    };
+    window.setSlotColor = hex => { db.colors[db.colorSlot] = hex; saveDb(); applyTheme(); renderStudio(); };
+    window.resetTheme = () => { db.colors = Object.assign({}, DEFAULT_DB.colors); db.font = DEFAULT_DB.font; db.size = DEFAULT_DB.size; saveDb(); applyTheme(); renderStudio(); };
+    window.saveCats = () => {
+      const list = document.getElementById("catsIn").value.split(",").map(s => s.trim()).filter(Boolean);
+      db.categories = ["সব", ...(list.length ? list : ["কবিতা","গদ্য","প্রবন্ধ"])];
+      saveDb(); renderNav();
+    };
+    window.exportJson = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
+      a.download = "byasnirvaan-bindu.json";
+      a.click();
+    };
+    window.importJson = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        db = Object.assign(cloneDef(), data, { colors: Object.assign({}, DEFAULT_DB.colors, data.colors || {}) });
+        saveDb(); renderAll(); renderStudio();
+      } catch (_) { alert("সঠিক JSON নয়।"); }
+    };
+    window.resetAllDb = () => { db = cloneDef(); saveDb(); renderAll(); renderStudio(); };
+
+    function openStudio() { document.getElementById("studioDrawer").classList.add("open"); renderStudio(); }
+    function closeStudio() { document.getElementById("studioDrawer").classList.remove("open"); }
+
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function escAttr(s) { return esc(s); }
+
+    document.getElementById("openStudioBtn").onclick = openStudio;
+    document.getElementById("closeStudioBtn").onclick = closeStudio;
+    document.getElementById("newPostBtn").onclick = () => editPost("");
+    document.getElementById("goHomeLogo").onclick = goHome;
+    document.getElementById("homeBtn").onclick = goHome;
+    document.getElementById("searchInput").oninput = renderMain;
+    document.querySelectorAll(".d-tab").forEach(t => t.onclick = () => { db.studioPane = t.dataset.pane; renderStudio(); });
+
+    recordVisit("হোম");
+    function renderAll() { applyTheme(); renderNav(); renderMain(); }
+    renderAll();
+  </script>
+</body>
+</html>
