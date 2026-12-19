@@ -1,1918 +1,278 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ব্যাসনির্বাণ (byasnirvaan) — ছোটকাগজ</title>
+  <title>ব্যাসনির্বাণ — ছোটকাগজ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style id="bn-core-style">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
     :root {
-      --bn-bg: #f5f1e8;
-      --bn-paper: #fcfaf5;
-      --bn-ink: #1f1d1b;
-      --bn-muted: #5c564f;
-      --bn-accent: #7f2b22;
-      --bn-border: #dfd7c8;
-      --bn-radius: 6px;
-      --bn-body-size: 18px;
-      --bn-heading-scale: 1.35;
+      --bg: #f5f1e8;
+      --paper: #fcfaf5;
+      --ink: #1e1c1a;
+      --muted: #5c564f;
+      --accent: #7f2b22;
+      --border: #ddd4c4;
+      --font: "SolaimanLipi", "Noto Serif Bengali", serif;
+      --size: 18px;
+      --radius: 6px;
     }
-
     * { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background: var(--bn-bg);
-      color: var(--bn-ink);
-      font-family: "SolaimanLipi", "Noto Serif Bengali", serif;
-      font-size: var(--bn-body-size);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--size);
       line-height: 1.85;
     }
-
-    a { color: var(--bn-accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 18px 64px;
-    }
-
-    /* Top bar (Sree / Bindu inspired) */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 64px; }
     .topbar {
-      border-bottom: 1px solid var(--bn-border);
-      background: var(--bn-paper);
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 20;
+      background: var(--paper); border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
+    .topbar-in {
+      max-width: 960px; margin: 0 auto; padding: 10px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .meta-line { color: var(--bn-muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
     .btn {
-      border: 1px solid var(--bn-border);
-      background: var(--bn-paper);
-      color: var(--bn-ink);
-      padding: 6px 12px;
-      border-radius: var(--bn-radius);
-      font-family: inherit;
-      font-size: 14px;
-      cursor: pointer;
+      background: var(--paper); color: var(--ink); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: var(--radius); font-family: inherit; font-size: 14px; cursor: pointer;
     }
-    .btn.primary {
-      background: var(--bn-accent);
-      border-color: var(--bn-accent);
-      color: #ffffff;
-    }
-    .btn.active {
-      border-color: var(--bn-accent);
-      box-shadow: inset 0 0 0 1px var(--bn-accent);
-    }
-
-    /* Masthead */
-    .masthead {
-      padding: 34px 0 22px;
-      border-bottom: 1px solid var(--bn-border);
-    }
-    .masthead h1 {
-      margin: 0;
-      font-size: calc(var(--bn-body-size) * var(--bn-heading-scale) * 1.65);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--bn-ink);
-    }
-    .masthead h1 span {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--bn-muted);
-      margin-left: 8px;
-    }
-    .tagline {
-      margin: 8px 0 18px;
-      color: var(--bn-muted);
-      font-size: 17px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .search {
-      flex: 1 1 260px;
-      padding: 10px 14px;
-      border: 1px solid var(--bn-border);
-      border-radius: var(--bn-radius);
-      background: var(--bn-paper);
-      color: var(--bn-ink);
-      font-family: inherit;
-      font-size: 15px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--bn-border);
-      margin-top: 18px;
-      padding-bottom: 2px;
-    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .masthead { padding: 30px 0 18px; border-bottom: 1px solid var(--border); }
+    .masthead h1 { margin: 0; font-size: 42px; color: var(--ink); }
+    .tagline { margin: 6px 0 16px; color: var(--muted); }
+    .tabs { display: flex; gap: 16px; overflow-x: auto; margin-top: 14px; border-bottom: 1px solid var(--border); }
     .tab {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 10px 2px;
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--bn-muted);
-      cursor: pointer;
-      white-space: nowrap;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 10px 2px; font-family: inherit; font-size: 15px; color: var(--muted); cursor: pointer; white-space: nowrap;
     }
-    .tab.active {
-      color: var(--bn-accent);
-      border-bottom-color: var(--bn-accent);
-      font-weight: 600;
-    }
-
-    /* Editorial layout */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 22px; }
     .card {
-      background: var(--bn-paper);
-      border: 1px solid var(--bn-border);
-      border-radius: var(--bn-radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 8px;
     }
-    .cat {
-      font-size: 12px;
-      text-transform: uppercase;
-      color: var(--bn-accent);
-      font-weight: 600;
-    }
-    .card h2 {
-      margin: 0;
-      font-size: calc(var(--bn-body-size) * var(--bn-heading-scale) * 0.95);
-      line-height: 1.35;
-    }
-    .byline { font-size: 14px; color: var(--bn-muted); }
-    .excerpt { margin: 0; color: var(--bn-ink); font-size: 16px; }
-    .card-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--bn-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
+    .card h2 { margin: 0; font-size: 22px; }
+    .muted { color: var(--muted); font-size: 14px; }
 
-    /* Studio Drawer (Always high-contrast, never inherits broken modal text) */
+    /* Settings Drawer: always high-contrast */
     .drawer {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: min(400px, 100vw);
-      height: 100vh;
-      background: #fcfaf5;
-      color: #1f1d1b;
-      border-left: 1px solid #d5cbb8;
-      box-shadow: -10px 0 30px rgba(0,0,0,0.14);
-      z-index: 90;
-      transition: right 0.22s ease;
-      display: flex;
-      flex-direction: column;
+      position: fixed; top: 0; right: -420px; width: min(390px, 100vw); height: 100vh;
+      background: #fcfaf5; color: #1e1c1a; border-left: 1px solid #cfc5b4;
+      box-shadow: -8px 0 28px rgba(0,0,0,.16); z-index: 60; transition: right .2s ease;
+      display: flex; flex-direction: column;
     }
     .drawer.open { right: 0; }
-    .drawer-head {
-      padding: 14px 16px;
-      background: #1f1d1b;
-      color: #ffffff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .drawer-top {
+      background: #1e1c1a; color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .drawer-head button {
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 4px;
-      padding: 4px 10px;
-      cursor: pointer;
+    .drawer-top button { background: #fff; color: #1e1c1a; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+    .drawer-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .box { display: flex; flex-direction: column; gap: 6px; }
+    .box label { font-size: 13px; font-weight: 700; color: #1e1c1a; }
+    .box input, .box select, .box textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #c9c0b0; border-radius: 6px;
+      background: #fff; color: #1e1c1a; font-family: inherit; font-size: 14px;
     }
-    .drawer-body {
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .sw { height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,.25); cursor: pointer; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #1f1d1b;
-    }
-    .field select, .field input[type="text"], .field textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cfc5b4;
-      border-radius: 6px;
-      background: #ffffff;
-      color: #1f1d1b;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-    }
-    .swatch {
-      height: 30px;
-      border-radius: 5px;
-      border: 1px solid rgba(0,0,0,0.22);
-      cursor: pointer;
-      padding: 0;
-    }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal {
-      width: min(680px, 100%);
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #fcfaf5;
-      color: #1f1d1b;
-      border: 1px solid #d5cbb8;
-      border-radius: 8px;
-      padding: 22px;
+      width: min(640px, 100%); max-height: 86vh; overflow-y: auto;
+      background: #fcfaf5; color: #1e1c1a; border-radius: 8px; padding: 20px; border: 1px solid #cfc5b4;
     }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e2dacb;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-    .modal-top h3 { margin: 0; color: #1f1d1b; font-size: 20px; }
   </style>
-  <style id="bn-custom-overrides"></style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="meta-line">
-        <span>প্রতিষ্ঠা: ২০২৬</span>
-        <span>•</span>
-        <span>byasnirvaan</span>
-      </div>
-      <div class="actions">
-        <button class="btn" id="openStudioBtn">ডিজাইন ও রঙ স্টুডিও</button>
-        <button class="btn primary" id="openWriteBtn">+ নতুন লেখা</button>
+    <div class="topbar-in">
+      <span class="muted" id="metaText">প্রতিষ্ঠা: ২০২৬ • byasnirvaan</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" id="openWrite">+ নতুন লেখা</button>
+        <button class="btn" id="openSettings">সেটিংস</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="masthead">
-      <h1>ব্যাসনির্বাণ <span>byasnirvaan</span></h1>
+      <h1 id="siteTitle">ব্যাসনির্বাণ</h1>
       <p class="tagline" id="siteTagline">কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।</p>
-
-      <div class="toolbar">
-        <input class="search" id="searchInput" type="search" placeholder="লেখা, লেখক বা বিষয় খুঁজুন..." />
-        <button class="btn" id="exportJsonBtn">JSON ব্যাকআপ</button>
-        <button class="btn" id="importJsonBtn">JSON লোড</button>
-        <input type="file" id="importFileInput" accept=".json" hidden />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="searchBox" placeholder="লেখা বা লেখক খুঁজুন..." style="flex:1 1 220px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);color:var(--ink);font-family:inherit;" />
+        <button class="btn" id="exportBtn">JSON সেভ</button>
+        <button class="btn" id="importBtn">JSON লোড</button>
+        <input type="file" id="importFile" accept=".json" hidden />
       </div>
-
-      <nav class="tabs" id="categoryTabs"></nav>
+      <nav class="tabs" id="tabs"></nav>
     </section>
-
-    <section class="grid" id="postsGrid"></section>
+    <section class="grid" id="grid"></section>
   </main>
 
-  <!-- Studio Drawer -->
-  <aside class="drawer" id="studioDrawer" aria-label="ডিজাইন স্টুডিও">
-    <div class="drawer-head">
-      <strong>ডিজাইন ও রঙ স্টুডিও</strong>
-      <button id="closeStudioBtn">বন্ধ</button>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top">
+      <strong>সব সেটিংস</strong>
+      <button id="closeSettings">বন্ধ</button>
     </div>
     <div class="drawer-body">
-      <div class="field">
-        <label>এক-ক্লিক প্রিসেট</label>
-        <div class="presets" id="presetList"></div>
+      <div class="box">
+        <label>পত্রিকার নাম</label>
+        <input id="inTitle" />
       </div>
-
-      <div class="field">
-        <label for="slotSelect">কোথাকার রঙ বদলাবেন?</label>
-        <select id="slotSelect">
-          <option value="--bn-bg">পেইজ ব্যাকগ্রাউন্ড</option>
-          <option value="--bn-paper">কার্ড / পাতার রঙ</option>
-          <option value="--bn-ink">মূল লেখার কালি</option>
-          <option value="--bn-muted">উপশিরোনাম / মেটা কালি</option>
-          <option value="--bn-accent">অ্যাকসেন্ট / লিংক / ট্যাব</option>
-          <option value="--bn-border">বর্ডার রেখা</option>
+      <div class="box">
+        <label>ট্যাগলাইন</label>
+        <input id="inTagline" />
+      </div>
+      <div class="box">
+        <label>ফন্ট</label>
+        <select id="inFont">
+          <option value='"SolaimanLipi", "Noto Serif Bengali", serif'>সোলায়মানলিপি</option>
+          <option value='"Noto Serif Bengali", serif'>নোটো সেরিফ বাংলা</option>
+          <option value='"Hind Siliguri", sans-serif'>হিন্দ শিলিগুড়ি</option>
+          <option value='"Anek Bangla", sans-serif'>অনেক বাংলা</option>
         </select>
       </div>
-
-      <div class="field">
-        <label>২২ রঙের প্যালেট</label>
-        <div class="swatches" id="paletteGrid"></div>
+      <div class="box">
+        <label>লেখার সাইজ: <span id="sizeLbl">18px</span></label>
+        <input type="range" id="inSize" min="15" max="24" value="18" />
       </div>
-
-      <div class="field">
-        <label for="customPicker">কাস্টম হেক্স রঙ</label>
-        <div class="row-2">
-          <input type="color" id="customPicker" value="#7f2b22" style="width:100%;height:38px;border:1px solid #cfc5b4;border-radius:6px;" />
-          <button class="btn" id="resetThemeBtn">ডিফল্ট থিম</button>
-        </div>
+      <div class="box">
+        <label>কোন জায়গার রঙ বদলাবেন?</label>
+        <select id="inSlot">
+          <option value="--bg">পেইজ ব্যাকগ্রাউন্ড</option>
+          <option value="--paper">কার্ড / টপবার</option>
+          <option value="--ink">মূল লেখা ও শিরোনাম</option>
+          <option value="--muted">সাব-টেক্সট</option>
+          <option value="--accent">অ্যাকসেন্ট / বাটন</option>
+          <option value="--border">বর্ডার</option>
+        </select>
       </div>
-
-      <div class="field">
-        <label for="bodySizeRange">মূল লেখার আকার: <span id="bodySizeVal">18px</span></label>
-        <input type="range" id="bodySizeRange" min="15" max="24" value="18" style="width:100%;" />
+      <div class="swatches" id="swatches"></div>
+      <div class="row2">
+        <input type="color" id="inPicker" value="#7f2b22" style="width:100%;height:36px;" />
+        <button class="btn" id="resetBtn">রিসেট</button>
       </div>
-
-      <div class="field">
-        <label for="headingScaleRange">শিরোনাম অনুপাত: <span id="headingScaleVal">1.35</span></label>
-        <input type="range" id="headingScaleRange" min="1.1" max="1.7" step="0.05" value="1.35" style="width:100%;" />
+      <div class="box">
+        <label>বিভাগগুলো (কমা দিয়ে লিখুন)</label>
+        <input id="inCats" />
       </div>
-
-      <div class="field">
-        <label for="radiusRange">কোণার গোলাই (Radius): <span id="radiusVal">6px</span></label>
-        <input type="range" id="radiusRange" min="0" max="18" value="6" style="width:100%;" />
-      </div>
-
-      <div class="field">
-        <label for="customCssArea">অ্যাডভান্সড CSS (ঐচ্ছিক)</label>
-        <textarea id="customCssArea" rows="5" placeholder=".masthead h1 { letter-spacing: 0.02em; }"></textarea>
-        <button class="btn primary" id="applyCssBtn" style="margin-top:8px;width:100%;">CSS প্রয়োগ ও সংরক্ষণ</button>
-      </div>
+      <button class="btn primary" id="saveSettings">সেভ করুন</button>
     </div>
   </aside>
 
-  <!-- Reader / Editor Modal -->
-  <div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <div class="modal-top">
-        <h3 id="modalTitle">পাঠ</h3>
-        <button class="btn" id="closeModalBtn">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:12px;">
+        <strong id="modalTitle">লেখা</strong>
+        <button class="btn" id="closeModal">✕</button>
       </div>
-      <div id="modalContent"></div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "byasnirvaan_v3_state";
-    const CATEGORIES = ["সব", "কবিতা", "মুক্তগদ্য", "গল্প", "প্রবন্ধ", "অনুবাদ", "সাক্ষাৎকার"];
-    const PALETTE = [
-      ["কাগজ", "#fcfaf5"], ["পুরোনো কাগজ", "#f5f1e8"], ["খাকি", "#e6dcc8"], ["কালি", "#1f1d1b"],
-      ["সিঁদুর", "#7f2b22"], ["ইট", "#a44232"], ["আলতা", "#962a4b"], ["মেরুন", "#5a1e28"],
-      ["বর্ষা সবুজ", "#26473b"], ["শ্যাওলা", "#496953"], ["জলপাই", "#686e5a"], ["তমাল", "#1a312b"],
-      ["স্লেট নীল", "#1d3557"], ["প্রুশিয়ান", "#264653"], ["আকাশী ছাই", "#5b758c"], ["কোবাল্ট", "#2a57b8"],
-      ["সরিষা", "#a87e00"], ["তামাটে", "#ab5f1c"], ["হিংগুল", "#c25730"], ["বেগুনি", "#4a2c5a"],
-      ["ল্যাভেন্ডার", "#6b5878"], ["মাটি ধূসর", "#7c7268"]
+    const KEY = "byasnirvaan_simple_v1";
+    const COLORS = [
+      "#fcfaf5","#f5f1e8","#e6dcc8","#1e1c1a","#7f2b22","#a44232",
+      "#962a4b","#5a1e28","#26473b","#496953","#686e5a","#1a312b",
+      "#1d3557","#264653","#5b758c","#2a57b8","#a87e00","#ab5f1c",
+      "#c25730","#4a2c5a","#6b5878","#7c7268"
     ];
-    const PRESETS = [
-      { name: "বিন্দু কাগজ", vars: { "--bn-bg": "#f5f1e8", "--bn-paper": "#fcfaf5", "--bn-ink": "#1f1d1b", "--bn-muted": "#5c564f", "--bn-accent": "#7f2b22", "--bn-border": "#dfd7c8" } },
-      { name: "শ্রী কালি", vars: { "--bn-bg": "#ecebe6", "--bn-paper": "#f9f8f5", "--bn-ink": "#171717", "--bn-muted": "#525252", "--bn-accent": "#1d3557", "--bn-border": "#d4d1c8" } },
-      { name: "বর্ষা সবুজ", vars: { "--bn-bg": "#e9eee9", "--bn-paper": "#f8faf8", "--bn-ink": "#1a241f", "--bn-muted": "#4f5e56", "--bn-accent": "#26473b", "--bn-border": "#ccd6cf" } },
-      { name: "রাত্রী পাণ্ডুলিপি", vars: { "--bn-bg": "#151413", "--bn-paper": "#1e1c1a", "--bn-ink": "#ebe5da", "--bn-muted": "#a89f91", "--bn-accent": "#d07b68", "--bn-border": "#332f2b" } }
-    ];
-
-    const DEFAULT_STATE = {
-      activeCategory: "সব",
-      search: "",
-      theme: {
-        vars: { ...PRESETS[0].vars },
-        bodySize: 18,
-        headingScale: 1.35,
-        radius: 6,
-        customCss: ""
-      },
-      posts: [
-        {
-          id: "p1",
-          title: "রাত্রির ক্যানন ও ভাঙা আয়না",
-          author: "অনিমেষ প্রাচ্য",
-          category: "কবিতা",
-          excerpt: "শব্দের ভেতর যে নীরবতা জমে থাকে, তা কোনো অভিধানে ধরা পড়ে না।",
-          body: "শব্দের ভেতর যে নীরবতা জমে থাকে,\nতা কোনো অভিধানে ধরা পড়ে না।\nপুরোনো কাগজের ভাঁজে লুকিয়ে থাকে\nএকটি অসমাপ্ত পঙ্‌ক্তি।"
-        },
-        {
-          id: "p2",
-          title: "ছোটকাগজের ভূগোল: কেন্দ্রহীনতার খোঁজ",
-          author: "সম্পাদকীয় ডেস্ক",
-          category: "প্রবন্ধ",
-          excerpt: "বাণিজ্যিক কোলাহলের বাইরে দাঁড়িয়ে লিটল ম্যাগাজিন কীভাবে নিজের ভাষা গড়ে।",
-          body: "ছোটকাগজ কখনোই সংখ্যাগরিষ্ঠের তাড়ায় চলে না। এর শক্তি তার ধীরতায়, পরীক্ষায় এবং নিজস্ব মুদ্রণ-চেতনায়।"
-        }
-      ]
+    const DEF = {
+      title: "ব্যাসনির্বাণ",
+      tagline: "কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।",
+      font: '"SolaimanLipi", "Noto Serif Bengali", serif',
+      size: 18,
+      colors: { "--bg":"#f5f1e8","--paper":"#fcfaf5","--ink":"#1e1c1a","--muted":"#5c564f","--accent":"#7f2b22","--border":"#ddd4c4" },
+      cats: ["সব","কবিতা","মুক্তগদ্য","গল্প","প্রবন্ধ","অনুবাদ","সাক্ষাৎকার"],
+      activeCat: "সব",
+      posts: [{ id:"1", title:"প্রথম সংখ্যা", author:"অনিমেষ প্রাচ্য", cat:"কবিতা", body:"শব্দের ভেতর যে নীরবতা জমে থাকে,\nতা কোনো অভিধানে ধরা পড়ে না।" }]
     };
+    let db = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(DEF);
+    const save = () => localStorage.setItem(KEY, JSON.stringify(db));
 
-    let state = loadState();
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return {
-          ...DEFAULT_STATE,
-          ...raw,
-          theme: { ...DEFAULT_STATE.theme, ...(raw.theme || {}), vars: { ...DEFAULT_STATE.theme.vars, ...((raw.theme && raw.theme.vars) || {}) } },
-          posts: Array.isArray(raw.posts) && raw.posts.length ? raw.posts : DEFAULT_STATE.posts
-        };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function renderAll() {
+      const r = document.documentElement;
+      Object.entries(db.colors).forEach(([k,v]) => r.style.setProperty(k,v));
+      r.style.setProperty("--font", db.font);
+      r.style.setProperty("--size", db.size + "px");
+      document.title = db.title + " — ছোটকাগজ";
+      siteTitle.textContent = db.title;
+      siteTagline.textContent = db.tagline;
 
-    function applyTheme() {
-      const root = document.documentElement;
-      for (const [k, v] of Object.entries(state.theme.vars)) {
-        root.style.setProperty(k, v);
-      }
-      root.style.setProperty("--bn-body-size", state.theme.bodySize + "px");
-      root.style.setProperty("--bn-heading-scale", state.theme.headingScale);
-      root.style.setProperty("--bn-radius", state.theme.radius + "px");
-      document.getElementById("bn-custom-overrides").textContent = state.theme.customCss || "";
+      inTitle.value = db.title;
+      inTagline.value = db.tagline;
+      inFont.value = db.font;
+      inSize.value = db.size;
+      sizeLbl.textContent = db.size + "px";
+      inCats.value = db.cats.filter(c=>c!=="সব").join(", ");
+      inPicker.value = db.colors[inSlot.value] || "#7f2b22";
 
-      document.getElementById("bodySizeRange").value = state.theme.bodySize;
-      document.getElementById("bodySizeVal").textContent = state.theme.bodySize + "px";
-      document.getElementById("headingScaleRange").value = state.theme.headingScale;
-      document.getElementById("headingScaleVal").textContent = state.theme.headingScale;
-      document.getElementById("radiusRange").value = state.theme.radius;
-      document.getElementById("radiusVal").textContent = state.theme.radius + "px";
-      document.getElementById("customCssArea").value = state.theme.customCss || "";
-
-      const slot = document.getElementById("slotSelect").value;
-      document.getElementById("customPicker").value = state.theme.vars[slot] || "#7f2b22";
-    }
-
-    function renderTabs() {
-      const box = document.getElementById("categoryTabs");
-      box.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "tab" + (state.activeCategory === cat ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => { state.activeCategory = cat; saveState(); renderTabs(); renderPosts(); };
-        box.appendChild(btn);
-      });
-    }
-
-    function renderPosts() {
-      const q = (state.search || "").trim().toLowerCase();
-      const filtered = state.posts.filter(p => {
-        const catOk = state.activeCategory === "সব" || p.category === state.activeCategory;
-        const qOk = !q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-      const grid = document.getElementById("postsGrid");
-      grid.innerHTML = filtered.length ? "" : `<p style="color:var(--bn-muted)">কোনো লেখা পাওয়া যায়নি।</p>`;
-      filtered.forEach(p => {
-        const el = document.createElement("article");
-        el.className = "card";
-        el.innerHTML = `
-          <div class="cat">${escapeHtml(p.category)}</div>
-          <h2>${escapeHtml(p.title)}</h2>
-          <div class="byline">${escapeHtml(p.author)}</div>
-          <p class="excerpt">${escapeHtml(p.excerpt)}</p>
-          <div class="card-foot">
-            <button class="btn" data-read="${p.id}">পড়ুন</button>
-            <button class="btn" data-edit="${p.id}">এডিট</button>
-          </div>
-        `;
-        grid.appendChild(el);
-      });
-    }
-
-    function openModal(title, html) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalContent").innerHTML = html;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
-
-    function openPostEditor(postId = null) {
-      const existing = state.posts.find(p => p.id === postId) || { id: "", title: "", author: "অনিমেষ প্রাচ্য", category: "কবিতা", excerpt: "", body: "" };
-      openModal(existing.id ? "লেখা সম্পাদনা" : "নতুন লেখা যোগ", `
-        <form id="postForm" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="field"><label>শিরোনাম</label><input type="text" name="title" required value="${escapeAttr(existing.title)}" /></div>
-          <div class="row-2">
-            <div class="field"><label>লেখক</label><input type="text" name="author" required value="${escapeAttr(existing.author)}" /></div>
-            <div class="field">
-              <label>বিভাগ</label>
-              <select name="category">
-                ${CATEGORIES.filter(c => c !== "সব").map(c => `<option ${c === existing.category ? "selected" : ""}>${c}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="field"><label>সংক্ষিপ্ত ভূমিকা</label><input type="text" name="excerpt" value="${escapeAttr(existing.excerpt)}" /></div>
-          <div class="field"><label>মূল লেখা</label><textarea name="body" rows="8">${escapeHtml(existing.body)}</textarea></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;">
-            ${existing.id ? `<button type="button" class="btn" id="deletePostBtn">মুছুন</button>` : ""}
-            <button type="submit" class="btn primary">সংরক্ষণ</button>
-          </div>
-        </form>
-      `);
-      document.getElementById("postForm").onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const item = {
-          id: existing.id || ("p_" + Date.now()),
-          title: fd.get("title").trim(),
-          author: fd.get("author").trim(),
-          category: fd.get("category"),
-          excerpt: fd.get("excerpt").trim() || fd.get("body").trim().slice(0, 90),
-          body: fd.get("body")
-        };
-        if (existing.id) {
-          state.posts = state.posts.map(p => p.id === existing.id ? item : p);
-        } else {
-          state.posts.unshift(item);
-        }
-        saveState();
-        renderPosts();
-        closeModal();
-      };
-      const del = document.getElementById("deletePostBtn");
-      if (del) del.onclick = () => {
-        state.posts = state.posts.filter(p => p.id !== existing.id);
-        saveState();
-        renderPosts();
-        closeModal();
-      };
-    }
-
-    function initStudio() {
-      const presetBox = document.getElementById("presetList");
-      PRESETS.forEach(pr => {
+      tabs.innerHTML = "";
+      db.cats.forEach(c => {
         const b = document.createElement("button");
-        b.className = "btn";
-        b.textContent = pr.name;
-        b.onclick = () => {
-          state.theme.vars = { ...pr.vars };
-          saveState();
-          applyTheme();
-        };
-        presetBox.appendChild(b);
+        b.className = "tab" + (db.activeCat===c?" active":"");
+        b.textContent = c;
+        b.onclick = () => { db.activeCat = c; save(); renderAll(); };
+        tabs.appendChild(b);
       });
 
-      const palBox = document.getElementById("paletteGrid");
-      PALETTE.forEach(([name, hex]) => {
-        const b = document.createElement("button");
-        b.className = "swatch";
-        b.title = `${name} (${hex})`;
-        b.style.background = hex;
-        b.onclick = () => {
-          const slot = document.getElementById("slotSelect").value;
-          state.theme.vars[slot] = hex;
-          saveState();
-          applyTheme();
-        };
-        palBox.appendChild(b);
-      });
-
-      document.getElementById("slotSelect").onchange = () => {
-        const slot = document.getElementById("slotSelect").value;
-        document.getElementById("customPicker").value = state.theme.vars[slot] || "#7f2b22";
-      };
-      document.getElementById("customPicker").oninput = (e) => {
-        const slot = document.getElementById("slotSelect").value;
-        state.theme.vars[slot] = e.target.value;
-        saveState();
-        applyTheme();
-      };
-      document.getElementById("bodySizeRange").oninput = (e) => {
-        state.theme.bodySize = Number(e.target.value);
-        saveState();
-        applyTheme();
-      };
-      document.getElementById("headingScaleRange").oninput = (e) => {
-        state.theme.headingScale = Number(e.target.value);
-        saveState();
-        applyTheme();
-      };
-      document.getElementById("radiusRange").oninput = (e) => {
-        state.theme.radius = Number(e.target.value);
-        saveState();
-        applyTheme();
-      };
-      document.getElementById("applyCssBtn").onclick = () => {
-        state.theme.customCss = document.getElementById("customCssArea").value;
-        saveState();
-        applyTheme();
-      };
-      document.getElementById("resetThemeBtn").onclick = () => {
-        state.theme = structuredClone(DEFAULT_STATE.theme);
-        saveState();
-        applyTheme();
-      };
+      const q = searchBox.value.trim().toLowerCase();
+      const list = db.posts.filter(p => (db.activeCat==="সব"||p.cat===db.activeCat) && (!q||p.title.toLowerCase().includes(q)||p.author.toLowerCase().includes(q)));
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="muted">${p.cat} • ${p.author}</div>
+          <h2>${p.title}</h2>
+          <div style="white-space:pre-line">${p.body.slice(0,120)}</div>
+          <div style="display:flex;gap:8px;margin-top:auto;">
+            <button class="btn" onclick="readPost('${p.id}')">পড়ুন</button>
+            <button class="btn" onclick="editPost('${p.id}')">এডিট</button>
+          </div>
+        </article>
+      `).join("") || `<p class="muted">কোনো লেখা নেই।</p>`;
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function escapeAttr(s) { return escapeHtml(s); }
-
-    // Wire events
-    const drawer = document.getElementById("studioDrawer");
-    document.getElementById("openStudioBtn").onclick = () => drawer.classList.add("open");
-    document.getElementById("closeStudioBtn").onclick = () => drawer.classList.remove("open");
-    document.getElementById("openWriteBtn").onclick = () => openPostEditor();
-    document.getElementById("closeModalBtn").onclick = closeModal;
-    document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
-
-    document.getElementById("searchInput").oninput = (e) => { state.search = e.target.value; renderPosts(); };
-    document.getElementById("postsGrid").onclick = (e) => {
-      const readId = e.target.dataset.read;
-      const editId = e.target.dataset.edit;
-      if (readId) {
-        const p = state.posts.find(x => x.id === readId);
-        if (p) openModal(p.title, `<div class="byline" style="margin-bottom:12px;">${escapeHtml(p.author)} • ${escapeHtml(p.category)}</div><div style="white-space:pre-line;">${escapeHtml(p.body)}</div>`);
-      } else if (editId) {
-        openPostEditor(editId);
-      }
+    window.readPost = id => {
+      const p = db.posts.find(x=>x.id===id); if(!p) return;
+      modalTitle.textContent = p.title;
+      modalBody.innerHTML = `<div class="muted" style="margin-bottom:10px">${p.author} • ${p.cat}</div><div style="white-space:pre-line">${p.body}</div>`;
+      modalBg.classList.add("open");
     };
-
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "byasnirvaan-backup.json";
-      a.click();
+    window.editPost = id => {
+      const p = db.posts.find(x=>x.id===id) || {id:"",title:"",author:"অনিমেষ প্রাচ্য",cat:db.cats[1]||"কবিতা",body:""};
+      modalTitle.textContent = p.id ? "লেখা এডিট" : "নতুন লেখা";
+      modalBody.innerHTML = `
+        <div class="box"><label>শিরোনাম</label><input id="epTitle" value="${p.title.replace(/"/g,'&quot;')}"></div>
+        <div class="box" style="margin-top:8px"><label>লেখক</label><input id="epAuthor" value="${p.author.replace(/"/g,'&quot;')}"></div>
+        <div class="box" style="margin-top:8px"><label>বিভাগ</label><select id="epCat">${db.cats.filter(c=>c!=="সব").map(c=>`<option ${c===p.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+        <div class="box" style="margin-top:8px"><label>লেখা</label><textarea id="epBody" rows="7">${p.body}</textarea></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          ${p.id?`<button class="btn" onclick="delPost('${p.id}')">মুছুন</button>`:""}
+          <button class="btn primary" onclick="savePost('${p.id}')">সেভ</button>
+        </div>`;
+      modalBg.classList.add("open");
     };
-    const fileInput = document.getElementById("importFileInput");
-    document.getElementById("importJsonBtn").onclick = () => fileInput.click();
-    fileInput.onchange = async (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      try {
-        const data = JSON.parse(await f.text());
-        state = { ...DEFAULT_STATE, ...data, theme: { ...DEFAULT_STATE.theme, ...(data.theme || {}) } };
-        saveState();
-        applyTheme();
-        renderTabs();
-        renderPosts();
-      } catch {
-        alert("সঠিক JSON ফাইল নয়।");
-      }
+    window.savePost = id => {
+      const item = { id:id||String(Date.now()), title:epTitle.value.trim()||"শিরোনামহীন", author:epAuthor.value.trim()||"অনিমেষ প্রাচ্য", cat:epCat.value, body:epBody.value };
+      db.posts = id ? db.posts.map(x=>x.id===id?item:x) : [item,...db.posts];
+      save(); modalBg.classList.remove("open"); renderAll();
     };
-
-    initStudio();
-    applyTheme();
-    renderTabs();
-    renderPosts();
-  </script>
-</body>
-</html>
- font-semibold text-muted uppercase mb-2">সংযুক্ত ভিডিও</h4>
-                    <div class="aspect-video w-full border border-hair rounded overflow-hidden bg-black">
-                        <iframe id="readVideoFrame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                </div>
-
-                <div id="readAudioWrap" class="hidden mb-6 no-print">
-                    <h4 class="text-xs font-semibold text-muted uppercase mb-2">সংযুক্ত অডিও</h4>
-                    <audio id="readAudioPlayer" controls class="w-full"></audio>
-                </div>
-
-                <!-- ডাউনলোড / ক্রয় বক্স -->
-                <div id="readActionBox" class="hidden border border-hair bg-soft rounded p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 mb-8 no-print">
-                    <div>
-                        <div id="readActionTitle" class="font-bold text-sm"></div>
-                        <div id="readActionMeta" class="text-xs text-muted mt-0.5"></div>
-                    </div>
-                    <a id="readActionLink" href="#" target="_blank" rel="noopener" class="px-4 py-2 bg-accent text-white text-sm rounded hover:opacity-90">
-                        খুলুন / ডাউনলোড
-                    </a>
-                </div>
-
-                <!-- পাঠকের মন্তব্য -->
-                <section id="commentsSection" class="pt-6 border-t border-hair no-print">
-                    <h4 class="font-bold text-base mb-4">পাঠকের মন্তব্য / প্রতিক্রিয়া (<span id="commentCount">০</span>)</h4>
-                    <div id="commentsList" class="space-y-3 mb-5"></div>
-                    <form id="commentForm" class="space-y-3 bg-soft border border-hair rounded p-4">
-                        <input id="commentName" type="text" required placeholder="আপনার নাম"
-                            class="w-full border border-hair bg-surface text-ink rounded px-3 py-2 text-sm">
-                        <textarea id="commentText" rows="3" required placeholder="আপনার প্রতিক্রিয়া, প্রশ্ন বা তর্ক লিখুন..."
-                            class="w-full border border-hair bg-surface text-ink rounded px-3 py-2 text-sm"></textarea>
-                        <button type="submit" class="px-4 py-1.5 bg-accent text-white text-xs sm:text-sm rounded hover:opacity-90">
-                            মন্তব্য পোস্ট করুন
-                        </button>
-                    </form>
-                </section>
-            </article>
-        </div>
-    </div>
-
-    <!-- লেখা পাঠান মোডাল (mailto ড্রাফট + স্থানীয় কিউ) -->
-    <div id="submitModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-6 no-print">
-        <div class="animate-fade-up bg-surface border border-hair rounded w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-hair bg-soft">
-                <h3 class="font-bold text-base">ব্যাসনির্বাণে লেখা পাঠান</h3>
-                <button onclick="closeModal('submitModal')" class="px-2 py-1 hover:opacity-70 rounded">✕</button>
-            </div>
-            <form id="submitForm" class="overflow-y-auto p-5 sm:p-6 space-y-4 text-sm">
-                <p class="text-xs text-muted leading-relaxed">
-                    জমা দিলে আপনার ইমেইল অ্যাপে <strong id="submitEmailNote">byasnirvaan@gmail.com</strong> ঠিকানায় ড্রাফট খুলবে এবং স্থানীয় কিউতেও একটি কপি সংরক্ষিত থাকবে।
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-muted mb-1">লেখকের নাম *</label>
-                        <input id="subAuthor" type="text" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">বিভাগ *</label>
-                        <select id="subCategory" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2"></select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs text-muted mb-1">লেখার শিরোনাম *</label>
-                    <input id="subTitle" type="text" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                </div>
-                <div>
-                    <label class="block text-xs text-muted mb-1">লেখার খসড়া / লিংক *</label>
-                    <textarea id="subBody" rows="5" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2" placeholder="ইউনিকোডে পুরো লেখা অথবা গুগল ড্রাইভ লিংক..."></textarea>
-                </div>
-                <div id="submissionQueueWrap" class="hidden border-t border-hair pt-3">
-                    <div class="text-xs font-semibold text-muted mb-2">স্থানীয় সাবমিশন কিউ (<span id="subQueueCount">০</span>)</div>
-                    <div id="submissionQueueList" class="space-y-1.5 text-xs max-h-32 overflow-y-auto"></div>
-                </div>
-                <div class="flex justify-end gap-2 pt-2 border-t border-hair">
-                    <button type="button" onclick="closeModal('submitModal')" class="px-4 py-2 border border-hair rounded">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 bg-accent text-white rounded hover:opacity-90 font-medium">
-                        ইমেইল ড্রাফট তৈরি করুন
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- কনটেন্ট এডিটর মোডাল -->
-    <div id="editorModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-6 no-print">
-        <div class="animate-fade-up bg-surface border border-hair rounded w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-hair bg-soft">
-                <h3 id="editorModalTitle" class="font-bold text-base">নতুন কনটেন্ট যোগ করুন</h3>
-                <button onclick="closeModal('editorModal')" class="p-1 rounded hover:opacity-70 px-2">✕</button>
-            </div>
-            <form id="editorForm" class="overflow-y-auto p-5 sm:p-6 space-y-4 text-sm">
-                <input type="hidden" id="editId">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-muted mb-1">ধরন</label>
-                        <select id="editType" onchange="toggleEditorTypeFields()" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                            <option value="post">সাধারণ লেখা</option>
-                            <option value="ebook">ই-বুক (ফ্রি বা পেইড)</option>
-                            <option value="book">ব্যাসনির্বাণের বই</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">বিভাগ / উপবিভাগ</label>
-                        <select id="editCategory" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2"></select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs text-muted mb-1">শিরোনাম *</label>
-                    <input id="editTitle" type="text" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-muted mb-1">লেখক *</label>
-                        <input id="editAuthor" type="text" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">তারিখ / প্রকাশকাল</label>
-                        <input id="editDate" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2">
-                    </div>
-                </div>
-
-                <div id="ebookBookFields" class="hidden border border-hair bg-soft rounded p-3.5 space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-muted mb-1">মূল্য নির্ধারণ</label>
-                            <select id="editPricing" class="w-full border border-hair bg-surface text-ink rounded px-3 py-2">
-                                <option value="free">ফ্রি (Free Download)</option>
-                                <option value="paid">পেইড (মূল্যসহ)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-muted mb-1">মূল্য / ISBN</label>
-                            <input id="editPriceText" type="text" class="w-full border border-hair bg-surface text-ink rounded px-3 py-2" placeholder="যেমন: ১২০ টাকা / ISBN...">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">ডাউনলোড / ক্রয় / যোগাযোগ লিংক</label>
-                        <input id="editActionUrl" type="text" class="w-full border border-hair bg-surface text-ink rounded px-3 py-2" placeholder="https://... বা mailto:byasnirvaan@gmail.com">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs text-muted mb-1">মূল লেখা / বিবরণ *</label>
-                    <textarea id="editBody" rows="5" required class="w-full border border-hair bg-soft text-ink rounded px-3 py-2"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-muted mb-1">ছবির লিংক (URL) বা ফাইল</label>
-                        <input id="editImageUrl" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2 mb-1.5" placeholder="https://...">
-                        <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="text-xs w-full">
-                    </div>
-                    <div class="space-y-2">
-                        <div>
-                            <label class="block text-xs text-muted mb-1">ভিডিও লিংক (YouTube)</label>
-                            <input id="editVideoUrl" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2" placeholder="https://youtube.com/watch?v=...">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-muted mb-1">অডিও / ফাইল লিংক (ঐচ্ছিক)</label>
-                            <input id="editAudioUrl" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2 mb-1.5" placeholder="https://...mp3">
-                            <input id="editFileUrl" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-2" placeholder="https://...pdf">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-hair flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('editorModal')" class="px-4 py-2 border border-hair rounded">বাতিল</button>
-                    <button type="submit" class="px-5 py-2 bg-accent text-white rounded hover:opacity-90 font-medium">সংরক্ষণ করুন</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- সেটিংস, বিভাগ ও ব্যাকআপ ড্রয়ার -->
-    <div id="adminDrawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[1px] flex justify-end no-print">
-        <div class="animate-slide-in bg-surface w-full max-w-md h-full border-l border-hair flex flex-col shadow-2xl">
-            <div class="px-5 py-4 border-b border-hair bg-soft flex items-center justify-between">
-                <h3 class="font-bold text-base">সম্পাদক সেটিংস ও ব্যাকআপ</h3>
-                <button onclick="closeModal('adminDrawer')" class="px-2 py-1 hover:opacity-70 rounded">✕</button>
-            </div>
-            <div class="overflow-y-auto p-5 space-y-6 text-sm flex-1">
-                <div class="space-y-3">
-                    <h4 class="font-bold border-b border-hair pb-1.5">নাম, রঙ, ফন্ট ও পরিচিতি</h4>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-muted mb-1">পত্রিকার নাম</label>
-                            <input id="setTitle" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-muted mb-1">ইংরেজি স্লাগ</label>
-                            <input id="setSlug" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">এক লাইনের বায়ো / ট্যাগলাইন</label>
-                        <input id="setTagline" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-muted mb-1">ইশতেহার</label>
-                        <textarea id="setManifesto" rows="3" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5"></textarea>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-muted mb-1">ইমেইল</label>
-                            <input id="setEmail" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-muted mb-1">ওয়েব ঠিকানা</label>
-                            <input id="setUrl" type="text" class="w-full border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-muted mb-1">ফন্ট প্রিসেট</label>
-                            <select id="setFont" class="w-full border border-hair bg-soft text-ink rounded px-2 py-1.5">
-                                <option value="'SolaimanLipi', 'Noto Serif Bengali', 'Kalpurush', sans-serif">সোলায়মানলিপি (ডিফল্ট)</option>
-                                <option value="'Noto Serif Bengali', serif">নোটো সেরিফ বাংলা</option>
-                                <option value="'Kalpurush', 'SolaimanLipi', sans-serif">কালপুরুষ</option>
-                                <option value="'Hind Siliguri', sans-serif">হিন্ড শিলিগুড়ি</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-muted mb-1">অ্যাকসেন্ট রঙ</label>
-                            <input id="setAccent" type="color" class="w-full h-9 border border-hair rounded cursor-pointer p-0.5 bg-soft">
-                        </div>
-                    </div>
-                    <button onclick="saveSiteSettings()" class="w-full py-2 bg-accent text-white rounded hover:opacity-90 font-medium">
-                        সেটিংস সংরক্ষণ করুন
-                    </button>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="font-bold border-b border-hair pb-1.5">বিভাগ ব্যবস্থাপনা</h4>
-                    <div class="flex gap-2">
-                        <input id="newCatInput" type="text" placeholder="নতুন বিভাগ..." class="flex-1 border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        <button onclick="addCategory()" class="px-3 py-1.5 bg-accent text-white rounded text-xs">যোগ</button>
-                    </div>
-                    <div id="manageCatsList" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="font-bold border-b border-hair pb-1.5">বইয়ের উপবিভাগ</h4>
-                    <div class="flex gap-2">
-                        <input id="newBookSubInput" type="text" placeholder="নতুন উপবিভাগ..." class="flex-1 border border-hair bg-soft text-ink rounded px-3 py-1.5">
-                        <button onclick="addBookSub()" class="px-3 py-1.5 bg-accent text-white rounded text-xs">যোগ</button>
-                    </div>
-                    <div id="manageBookSubsList" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div class="space-y-3 pt-2 border-t border-hair">
-                    <h4 class="font-bold">ব্যাকআপ ও রিস্টোর (JSON)</h4>
-                    <p class="text-xs text-muted">
-                        <strong>byasnirvaan-backup.json</strong> ডাউনলোড করে রাখলে অন্য ডিভাইসে রিস্টোর বা চ্যাটে শেয়ার করে আপডেট করিয়ে নিতে পারবেন।
-                    </p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="exportBackup()" class="py-2 border border-hair rounded text-xs font-medium hover:border-current">
-                            ⬇ ব্যাকআপ ডাউনলোড
-                        </button>
-                        <label class="py-2 border border-hair rounded text-xs font-medium hover:border-current text-center cursor-pointer">
-                            ⬆ ব্যাকআপ আপলোড
-                            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
-                        </label>
-                    </div>
-                    <button onclick="resetAllData()" class="w-full py-2 text-xs text-red-700 border border-red-300 rounded hover:bg-red-50">
-                        ডিফল্ট অবস্থায় ফিরুন
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- টোস্ট নোটিফিকেশন -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-black text-white text-xs px-4 py-2.5 rounded shadow-lg no-print"></div>
-
-    <script>
-        const STORAGE_KEY = 'byasnirvaan_cms_v3';
-        const THEME_KEY = 'byasnirvaan_theme_v3';
-
-        const defaultState = {
-            settings: {
-                title: 'ব্যাসনির্বাণ',
-                slug: 'byasnirvaan',
-                tagline: 'কেন্দ্রীয় ক্যানন ও চূড়ান্ত অর্থকে প্রশ্নবিদ্ধ করা ছোটকাগজ।',
-                manifesto: 'কল্লোল-পরবর্তী নাগরিক স্মৃতি, জীবনানন্দের নিঃসঙ্গতা ও হাংরির ভাঙন পেরিয়ে আজকের ছোটকাগজ আর কোনো স্থির কেন্দ্র খোঁজে না। ‘ব্যাসনির্বাণ’ কোনো মূলস্রোতের উত্তরসূরি নয়; বরং প্রতিষ্ঠিত রুচির বাইরে দাঁড়িয়ে মুক্তগদ্য, ভাষিক বিচ্যুতি, অনুবাদ, ই-বুক ও অসমাপ্ত পাণ্ডুলিপির একটি অস্থির আর্কাইভ।',
-                email: 'byasnirvaan@gmail.com',
-                url: 'https://byasnirvaan.github.io',
-                est: 'প্রতিষ্ঠা: ২০২৬',
-                issue: 'প্রাক-সংখ্যা ০১ • ২০২৬',
-                font: "'SolaimanLipi', 'Noto Serif Bengali', 'Kalpurush', sans-serif",
-                accent: '#8b1e1e'
-            },
-            categories: [
-                'কবিতা', 'মুক্তগদ্য', 'গল্প', 'প্রবন্ধ', 'অনুবাদ',
-                'সাক্ষাৎকার', 'বিশেষ সংখ্যা', 'ইশতেহার'
-            ],
-            bookSubcategories: ['কবিতাগ্রন্থ', 'গদ্যগ্রন্থ', 'প্রবন্ধ ও তত্ত্ব', 'অনুবাদ', 'যৌথ সংকলন'],
-            items: [
-                {
-                    id: 1,
-                    type: 'post',
-                    category: 'ইশতেহার',
-                    title: 'ইশতেহার ০১: কেন্দ্রহীন ভাষার অসমাপ্ত আর্কাইভ',
-                    author: 'সম্পাদকীয় মণ্ডলী',
-                    date: '১৮ ডিসেম্বর ২০২৬',
-                    body: 'আমরা কোনো স্থির সাহিত্যিক রুচির প্রতিনিধিত্ব করি না। কল্লোলের নাগরিক ঔদ্ধত্য, জীবনানন্দ-পরবর্তী কুয়াশা কিংবা ষাটের হাংরি ভাঙন—কোনোটাই আজকের জন্য রেডিমেড ফর্মুলা নয়।\n\nমূলস্রোতের পত্রিকাগুলো যখন পাঠকের জন্য নিরাপদ, মসৃণ ও সুখপাঠ্য বিনোদন তৈরি করতে ব্যস্ত, তখন ছোটকাগজের দায়িত্ব হলো সেই মসৃণতার ভেতর ফাটল ধরানো।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 2,
-                    type: 'post',
-                    category: 'মুক্তগদ্য',
-                    title: 'শূন্যস্থানের ভেতর তিনটি খসড়া',
-                    author: 'মাহমুদা খাতুন',
-                    date: '১২ ডিসেম্বর ২০২৬',
-                    body: '১.\nশহরের সবগুলো ঘড়ি যখন একই সময়ে থেমে থাকে, তখন ফুটপাতের ধুলোয় পড়ে থাকা পুরোনো টিকিটেও একটি ইতিহাস জন্ম নেয়।\n\n২.\nএকটি ঘর। ঘরের ভেতর কোনো দেয়াল নেই, শুধু কয়েকটি অসমাপ্ত বাক্য ঝুলে আছে।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 3,
-                    type: 'post',
-                    category: 'প্রবন্ধ',
-                    title: 'হাংরিদের ক্ষুধা ও আজকের ডিজিটাল বুলেটিন',
-                    author: 'আরিফুর রহমান',
-                    date: '০৫ ডিসেম্বর ২০২৬',
-                    body: 'হাংরি জেনারেশনের ‘ক্ষুধা’ কখনোই কেবল শারীরিক ক্ষুধা ছিল না; সেটি ছিল প্রতিষ্ঠিত প্রকাশনা-ব্যবস্থা ও নৈতিকতার খাঁচা ভেঙে বেরিয়ে আসার এক তীব্র অস্থিরতা।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 4,
-                    type: 'post',
-                    category: 'অনুবাদ',
-                    title: 'পাঠকের মৃত্যু ও অনুবাদের অসম্ভবতা (খণ্ডিত নোট)',
-                    author: 'তানভীর আহমেদ',
-                    date: '২৫ নভেম্বর ২০২৬',
-                    body: 'প্রতিটি অনুবাদই মূলত একটি ব্যর্থতার দলিল। একটি শব্দের গায়ে যে আঞ্চলিক ধুলো, উচ্চারণের কম্পন ও ইতিহাস লেগে থাকে, তা অন্য ভাষায় নিয়ে গেলে কেবল তার কঙ্কালটুকুই অবশিষ্ট থাকে।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 5,
-                    type: 'ebook',
-                    category: 'ই-বুক',
-                    title: 'ব্যাসনির্বাণ প্রাক-সংখ্যা ০১ (পিডিএফ সংকলন)',
-                    author: 'সম্পাদকীয় মণ্ডলী',
-                    date: 'ডিসেম্বর ২০২৬',
-                    pricing: 'free',
-                    priceText: 'বিনামূল্যে ডাউনলোড',
-                    actionUrl: 'https://byasnirvaan.github.io',
-                    body: 'প্রাক-সংখ্যার সকল কবিতা, মুক্তগদ্য, ইশতেহার এবং অনুবাদ নোট একত্রে সাজানো ডিজিটাল সংস্করণ।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 6,
-                    type: 'ebook',
-                    category: 'ই-বুক',
-                    title: 'ভাষা-বিচ্যুতি ও অ-গল্পের খসড়া (বিশেষ ই-বুক)',
-                    author: 'যৌথ সংকলন',
-                    date: 'ডিসেম্বর ২০২৬',
-                    pricing: 'paid',
-                    priceText: '৮০ টাকা',
-                    actionUrl: 'mailto:byasnirvaan@gmail.com?subject=Paid%20Ebook%20Order',
-                    body: 'বিকল্প বাংলা গদ্য ও ভাষাতাত্ত্বিক নিরীক্ষার নির্বাচিত সংকলন।',
-                    imageUrl: '', videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 7,
-                    type: 'book',
-                    category: 'কবিতাগ্রন্থ',
-                    title: 'অ-মূলস্রোতের কুয়াশা',
-                    author: 'অনির্বাণ সেন',
-                    date: '২০২৬',
-                    pricing: 'paid',
-                    priceText: '২২০ টাকা • ISBN: 978-984-000-001',
-                    actionUrl: 'mailto:byasnirvaan@gmail.com?subject=Book%20Order',
-                    body: 'ব্যাসনির্বাণ প্রকাশনা থেকে মুদ্রিত প্রথম কবিতাগ্রন্থ।',
-                    imageUrl: 'https://placehold.co/400x300/1f1f1f/f5f5f5?text=byasnirvaan',
-                    videoUrl: '', audioUrl: '', fileUrl: ''
-                },
-                {
-                    id: 8,
-                    type: 'book',
-                    category: 'প্রবন্ধ ও তত্ত্ব',
-                    title: 'ছোটকাগজ ও প্রতিনিধিত্বের সংকট',
-                    author: 'রাশেদুল করিম',
-                    date: '২০২৬',
-                    pricing: 'paid',
-                    priceText: '৩০০ টাকা • ISBN: 978-984-000-002',
-                    actionUrl: 'mailto:byasnirvaan@gmail.com?subject=Book%20Order',
-                    body: 'কল্লোল থেকে হাংরি এবং উত্তর-আধুনিক ছোটকাগজের রাজনীতি ও নন্দনতত্ত্ব বিষয়ক প্রবন্ধগ্রন্থ।',
-                    imageUrl: 'https://placehold.co/400x300/8b1e1e/faf9f6?text=byasnirvaan',
-                    videoUrl: '', audioUrl: '', fileUrl: ''
-                }
-            ],
-            comments: {
-                1: [{ id: 101, name: 'সুকান্ত হৃদয়', text: 'ইশতেহারের শেষ বাক্যটি বেশ তীক্ষ্ণ।', date: '১৮ ডিসেম্বর ২০২৬' }]
-            },
-            submissions: []
-        };
-
-        let state = loadState();
-        let activeCategory = 'all';
-        let activeBookSub = 'all';
-        let activeAuthor = null;
-        let activeReadId = null;
-        let searchQuery = '';
-        let adminMode = false;
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return JSON.parse(JSON.stringify(defaultState));
-                const parsed = JSON.parse(raw);
-                parsed.comments = parsed.comments || {};
-                parsed.submissions = parsed.submissions || [];
-                return parsed;
-            } catch {
-                return JSON.parse(JSON.stringify(defaultState));
-            }
-        }
-
-        function persistState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-
-        function initTheme() {
-            const isDark = localStorage.getItem(THEME_KEY) === 'dark';
-            document.body.classList.toggle('dark-mode', isDark);
-            updateThemeBtn(isDark);
-        }
-
-        function toggleTheme() {
-            const isDark = !document.body.classList.contains('dark-mode');
-            document.body.classList.toggle('dark-mode', isDark);
-            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-            updateThemeBtn(isDark);
-        }
-
-        function updateThemeBtn(isDark) {
-            document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
-            document.getElementById('themeText').textContent = isDark ? 'দিন' : 'রাত';
-        }
-
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-        }
-
-        function applySettings() {
-            const s = state.settings;
-            document.documentElement.style.setProperty('--active-font', s.font);
-            document.documentElement.style.setProperty('--accent-color', s.accent);
-
-            document.title = `${s.title} (${s.slug}) — বাংলা ছোটকাগজ`;
-            document.getElementById('siteTitleDisplay').textContent = s.title;
-            document.getElementById('siteSlugDisplay').textContent = s.slug;
-            document.getElementById('topUrlLabel').textContent = s.url.replace(/^https?:\/\//, '');
-            document.getElementById('topEmailLabel').textContent = s.email;
-            document.getElementById('footerTitle').textContent = `${s.title} (${s.slug})`;
-            document.getElementById('footerNote').textContent = `© ২০২৬ ${s.title} ছোটকাগজ • ${s.url.replace(/^https?:\/\//, '')} • প্রকাশিত সকল লেখার স্বত্ব সংশ্লিষ্ট লেখকের।`;
-            document.getElementById('siteTaglineDisplay').textContent = s.tagline;
-            document.getElementById('manifestoTextDisplay').textContent = s.manifesto;
-            document.getElementById('sidebarEmailDisplay').textContent = s.email;
-            document.getElementById('sidebarUrlDisplay').textContent = s.url;
-            document.getElementById('submitEmailNote').textContent = s.email;
-            document.getElementById('topEstLabel').textContent = s.est || 'প্রতিষ্ঠা: ২০২৬';
-            document.getElementById('issueBadge').textContent = s.issue || 'প্রাক-সংখ্যা ০১ • ২০২৬';
-        }
-
-        function toggleAdminMode() {
-            adminMode = !adminMode;
-            document.body.classList.toggle('admin-active', adminMode);
-            document.getElementById('adminBanner').classList.toggle('hidden', !adminMode);
-            document.getElementById('adminDot').className = `w-2 h-2 rounded-full ${adminMode ? 'bg-green-500' : 'bg-neutral-400'}`;
-            document.getElementById('adminBtnText').textContent = adminMode ? 'সম্পাদক চালু' : 'সম্পাদক মোড';
-            renderAll();
-            if (activeReadId) renderComments(activeReadId);
-            showToast(adminMode ? 'সম্পাদক মোড চালু হয়েছে।' : 'সম্পাদক মোড বন্ধ করা হয়েছে।');
-        }
-
-        function renderNavigation() {
-            const nav = document.getElementById('categoryNav');
-            const side = document.getElementById('sidebarCategories');
-            const allBtn = `<button onclick="filterCategory('all')" class="whitespace-nowrap pb-1.5 border-b-2 transition-colors ${activeCategory === 'all' && !activeAuthor ? 'border-accent text-accent font-bold' : 'border-transparent text-muted hover:text-ink'}">সব</button>`;
-            nav.innerHTML = allBtn + state.categories.map(cat => `
-                <button onclick="filterCategory('${escapeAttr(cat)}')" class="whitespace-nowrap pb-1.5 border-b-2 transition-colors ${activeCategory === cat ? 'border-accent text-accent font-bold' : 'border-transparent text-muted hover:text-ink'}">
-                    ${cat}
-                </button>
-            `).join('');
-
-            side.innerHTML = state.categories.map(cat => `
-                <button onclick="filterCategory('${escapeAttr(cat)}')" class="px-2.5 py-1 text-xs rounded border border-hair hover:border-current transition-colors ${activeCategory === cat ? 'bg-accent text-white border-accent' : 'bg-soft'}">
-                    ${cat}
-                </button>
-            `).join('');
-
-            const uniqueAuthors = [...new Set(state.items.map(i => i.author).filter(Boolean))];
-            document.getElementById('sidebarAuthors').innerHTML = uniqueAuthors.map(a => `
-                <button onclick="filterAuthor('${escapeAttr(a)}')" class="px-2.5 py-1 rounded border border-hair hover:border-current transition-colors ${activeAuthor === a ? 'bg-accent text-white border-accent' : 'bg-soft'}">
-                    ${a}
-                </button>
-            `).join('');
-        }
-
-        function renderBooks() {
-            const subnav = document.getElementById('bookSubnav');
-            const grid = document.getElementById('booksGrid');
-            subnav.innerHTML = `<button onclick="setBookSub('all')" class="px-3 py-1 rounded border whitespace-nowrap ${activeBookSub === 'all' ? 'bg-accent text-white border-accent' : 'border-hair bg-surface hover:border-current'}">সকল বই</button>` +
-                state.bookSubcategories.map(sub => `
-                    <button onclick="setBookSub('${escapeAttr(sub)}')" class="px-3 py-1 rounded border whitespace-nowrap ${activeBookSub === sub ? 'bg-accent text-white border-accent' : 'border-hair bg-surface hover:border-current'}">
-                        ${sub}
-                    </button>
-                `).join('');
-
-            const books = state.items.filter(i => i.type === 'book' && (activeBookSub === 'all' || i.category === activeBookSub));
-            if (!books.length) {
-                grid.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-muted border border-dashed border-hair rounded bg-surface">এই উপবিভাগে কোনো বই নেই।</div>`;
-                return;
-            }
-            grid.innerHTML = books.map(b => `
-                <div class="border border-hair bg-surface rounded overflow-hidden flex flex-col">
-                    <div class="aspect-[4/3] bg-soft border-b border-hair overflow-hidden">
-                        <img src="${b.imageUrl || 'https://placehold.co/400x300/222222/faf9f6?text=byasnirvaan'}"
-                             onerror="this.src='https://placehold.co/400x300/222222/faf9f6?text=Book'"
-                             alt="${escapeAttr(b.title)}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between text-xs text-muted mb-1">
-                                <span class="text-accent font-medium">${b.category}</span>
-                                <span>${b.date || ''}</span>
-                            </div>
-                            <h3 class="font-bold text-lg leading-snug cursor-pointer hover:underline" onclick="openReader(${b.id})">${b.title}</h3>
-                            <button onclick="filterAuthor('${escapeAttr(b.author)}')" class="text-xs text-muted hover:text-accent hover:underline mt-0.5">${b.author}</button>
-                            <p class="text-xs font-semibold mt-2">${b.priceText || ''}</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-hair flex items-center justify-between gap-2 text-xs">
-                            <button onclick="openReader(${b.id})" class="text-accent font-semibold hover:underline">বিস্তারিত →</button>
-                            <div class="admin-only items-center gap-2">
-                                <button onclick="openEditorModal(null, ${b.id})" class="px-2 py-0.5 border border-hair rounded">এডিট</button>
-                                <button onclick="deleteItem(${b.id})" class="px-2 py-0.5 border border-red-300 text-red-700 rounded">মুছুন</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderEbooks() {
-            const grid = document.getElementById('ebooksGrid');
-            const ebooks = state.items.filter(i => i.type === 'ebook');
-            if (!ebooks.length) {
-                grid.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-muted border border-dashed border-hair rounded bg-surface">কোনো ই-বুক নেই।</div>`;
-                return;
-            }
-            grid.innerHTML = ebooks.map(e => {
-                const isFree = e.pricing === 'free';
-                return `
-                <div class="border border-hair bg-surface rounded p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-2 text-xs">
-                            <span class="px-2 py-0.5 rounded-sm font-semibold ${isFree ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-900'}">
-                                ${isFree ? 'ফ্রি ডাউনলোড' : 'পেইড সংগ্রহ'}
-                            </span>
-                            <span class="text-muted">${e.date || ''}</span>
-                        </div>
-                        <h3 class="text-lg font-bold leading-snug cursor-pointer hover:underline" onclick="openReader(${e.id})">${e.title}</h3>
-                        <button onclick="filterAuthor('${escapeAttr(e.author)}')" class="text-xs text-muted hover:text-accent hover:underline mt-0.5">${e.author}</button>
-                        <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">${e.body}</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-hair flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span class="font-bold">${e.priceText || (isFree ? 'ফ্রি' : '')}</span>
-                        <div class="flex items-center gap-2">
-                            <button onclick="openReader(${e.id})" class="px-3 py-1 bg-accent text-white rounded hover:opacity-90">
-                                ${isFree ? 'ডাউনলোড / পড়ুন' : 'সংগ্রহের তথ্য'}
-                            </button>
-                            <div class="admin-only items-center gap-1.5">
-                                <button onclick="openEditorModal(null, ${e.id})" class="px-2 py-1 border border-hair rounded">এডিট</button>
-                                <button onclick="deleteItem(${e.id})" class="px-2 py-1 border border-red-300 text-red-700 rounded">মুছুন</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function renderPosts() {
-            const list = document.getElementById('postsList');
-            const empty = document.getElementById('emptyPosts');
-            const heading = document.getElementById('feedHeading');
-            const countLabel = document.getElementById('postCountLabel');
-            const clearBtn = document.getElementById('clearFilterBtn');
-            const authorBanner = document.getElementById('authorViewBanner');
-
-            const q = searchQuery.trim().toLowerCase();
-            const posts = state.items.filter(i => {
-                if (activeAuthor) return i.author === activeAuthor;
-                if (activeCategory === 'all' && i.type !== 'post') return false;
-                if (activeCategory !== 'all' && i.category !== activeCategory) return false;
-                if (!q) return true;
-                return (i.title + ' ' + i.author + ' ' + i.body + ' ' + (i.date || '')).toLowerCase().includes(q);
-            });
-
-            if (activeAuthor) {
-                authorBanner.classList.remove('hidden');
-                document.getElementById('authorViewName').textContent = activeAuthor;
-                document.getElementById('authorViewCount').textContent = `মোট প্রকাশিত কাজ: ${posts.length.toLocaleString('bn-BD')}টি`;
-                heading.textContent = `লেখকের সকল লেখা: ${activeAuthor}`;
-            } else {
-                authorBanner.classList.add('hidden');
-                heading.textContent = activeCategory === 'all' ? 'সাম্প্রতিক লেখা' : `বিভাগ: ${activeCategory}`;
-            }
-
-            countLabel.textContent = `${posts.length.toLocaleString('bn-BD')}টি লেখা`;
-            clearBtn.classList.toggle('hidden', activeCategory === 'all' && !q && !activeAuthor);
-
-            if (!posts.length) {
-                list.innerHTML = '';
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                list.innerHTML = posts.map(p => {
-                    const cCount = (state.comments[p.id] || []).length;
-                    return `
-                    <article class="py-6 first:pt-3 group">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted mb-1.5">
-                            <div class="flex items-center gap-2">
-                                <span class="text-accent font-medium">${p.category}</span>
-                                <span>•</span>
-                                <span>${p.date || ''}</span>
-                                <span>•</span>
-                                <span>মন্তব্য ${cCount.toLocaleString('bn-BD')}</span>
-                            </div>
-                            <div class="admin-only items-center gap-2">
-                                <button onclick="openEditorModal(null, ${p.id})" class="px-2 py-0.5 border border-hair rounded">এডিট</button>
-                                <button onclick="deleteItem(${p.id})" class="px-2 py-0.5 border border-red-300 text-red-700 rounded">মুছুন</button>
-                            </div>
-                        </div>
-                        <h3 onclick="openReader(${p.id})" class="text-xl sm:text-2xl font-bold leading-snug cursor-pointer group-hover:underline underline-offset-4">
-                            ${p.title}
-                        </h3>
-                        <button onclick="filterAuthor('${escapeAttr(p.author)}')" class="text-sm font-medium mt-1 hover:text-accent hover:underline">${p.author}</button>
-                        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed line-clamp-2">${p.body}</p>
-                        <button onclick="openReader(${p.id})" class="mt-2.5 text-xs sm:text-sm font-semibold text-accent hover:underline">
-                            পুরো লেখা পড়ুন →
-                        </button>
-                    </article>`;
-                }).join('');
-            }
-
-            const archiveMap = {};
-            state.items.forEach(i => {
-                const label = (i.date || 'অন্যান্য').split(' ').slice(-2).join(' ');
-                archiveMap[label] = (archiveMap[label] || 0) + 1;
-            });
-            document.getElementById('archiveList').innerHTML = Object.entries(archiveMap).map(([label, cnt]) => `
-                <li class="flex items-center justify-between cursor-pointer hover:underline" onclick="searchByTerm('${escapeAttr(label)}')">
-                    <span>${label}</span>
-                    <span class="text-xs text-muted bg-soft border border-hair px-2 py-0.5 rounded">${cnt.toLocaleString('bn-BD')}</span>
-                </li>
-            `).join('');
-        }
-
-        function renderAll() {
-            applySettings();
-            renderNavigation();
-            renderBooks();
-            renderEbooks();
-            renderPosts();
-        }
-
-        function filterCategory(cat) {
-            activeAuthor = null;
-            activeCategory = cat;
-            renderNavigation();
-            renderPosts();
-            document.getElementById('feedHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function filterAuthor(authorName) {
-            closeModal('readerModal');
-            activeAuthor = authorName;
-            activeCategory = 'all';
-            searchQuery = '';
-            document.getElementById('searchInput').value = '';
-            renderNavigation();
-            renderPosts();
-            document.getElementById('authorViewBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function setBookSub(sub) {
-            activeBookSub = sub;
-            renderBooks();
-        }
-
-        function searchByTerm(term) {
-            activeAuthor = null;
-            searchQuery = term;
-            document.getElementById('searchInput').value = term;
-            activeCategory = 'all';
-            renderNavigation();
-            renderPosts();
-            document.getElementById('feedHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function resetView(e) {
-            if (e) e.preventDefault();
-            activeCategory = 'all';
-            activeAuthor = null;
-            searchQuery = '';
-            document.getElementById('searchInput').value = '';
-            renderNavigation();
-            renderPosts();
-        }
-
-        function openReader(id) {
-            const item = state.items.find(i => i.id === id);
-            if (!item) return;
-            activeReadId = id;
-
-            document.getElementById('readCategory').textContent = item.category;
-            document.getElementById('readDate').textContent = item.date || '';
-            document.getElementById('readTitle').textContent = item.title;
-            const authorBtn = document.getElementById('readAuthorBtn');
-            authorBtn.textContent = item.author;
-            authorBtn.onclick = () => filterAuthor(item.author);
-            document.getElementById('readBody').textContent = item.body;
-            document.getElementById('readEditBtn').onclick = () => { closeModal('readerModal'); openEditorModal(null, item.id); };
-
-            const imgWrap = document.getElementById('readImageWrap');
-            if (item.imageUrl) {
-                document.getElementById('readImage').src = item.imageUrl;
-                imgWrap.classList.remove('hidden');
-            } else imgWrap.classList.add('hidden');
-
-            const vidWrap = document.getElementById('readVideoWrap');
-            const embedUrl = toYoutubeEmbed(item.videoUrl || '');
-            if (embedUrl) {
-                document.getElementById('readVideoFrame').src = embedUrl;
-                vidWrap.classList.remove('hidden');
-            } else {
-                document.getElementById('readVideoFrame').src = '';
-                vidWrap.classList.add('hidden');
-            }
-
-            const audWrap = document.getElementById('readAudioWrap');
-            if (item.audioUrl) {
-                document.getElementById('readAudioPlayer').src = item.audioUrl;
-                audWrap.classList.remove('hidden');
-            } else {
-                document.getElementById('readAudioPlayer').src = '';
-                audWrap.classList.add('hidden');
-            }
-
-            const actBox = document.getElementById('readActionBox');
-            const actUrl = item.actionUrl || item.fileUrl;
-            if (actUrl) {
-                actBox.classList.remove('hidden');
-                document.getElementById('readActionTitle').textContent =
-                    item.type === 'book' ? 'বই সংগ্রহের তথ্য' :
-                    item.type === 'ebook' ? (item.pricing === 'free' ? 'ফ্রি ই-বুক ডাউনলোড' : 'পেইড ই-বুক সংগ্রহ') :
-                    'সংযুক্ত ফাইল / পিডিএফ';
-                document.getElementById('readActionMeta').textContent = item.priceText || actUrl;
-                const link = document.getElementById('readActionLink');
-                link.href = actUrl;
-                link.textContent = item.type === 'ebook' && item.pricing === 'free' ? 'ডাউনলোড করুন' : 'খুলুন / যোগাযোগ';
-            } else actBox.classList.add('hidden');
-
-            renderComments(id);
-            document.getElementById('readerModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function renderComments(postId) {
-            const arr = state.comments[postId] || [];
-            document.getElementById('commentCount').textContent = arr.length.toLocaleString('bn-BD');
-            const list = document.getElementById('commentsList');
-            if (!arr.length) {
-                list.innerHTML = `<p class="text-xs text-muted">এখনো কোনো মন্তব্য নেই।</p>`;
-                return;
-            }
-            list.innerHTML = arr.map(c => `
-                <div class="border border-hair bg-soft rounded p-3 text-sm">
-                    <div class="flex items-center justify-between text-xs mb-1">
-                        <span class="font-bold">${c.name} <span class="font-normal text-muted ml-1">• ${c.date}</span></span>
-                        ${adminMode ? `<button onclick="deleteComment(${postId}, ${c.id})" class="text-red-700 hover:underline">মুছুন</button>` : ''}
-                    </div>
-                    <p class="leading-relaxed whitespace-pre-line">${c.text}</p>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('commentForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!activeReadId) return;
-            const name = document.getElementById('commentName').value.trim();
-            const text = document.getElementById('commentText').value.trim();
-            if (!name || !text) return;
-            if (!state.comments[activeReadId]) state.comments[activeReadId] = [];
-            state.comments[activeReadId].push({ id: Date.now(), name, text, date: '১৮ ডিসেম্বর ২০২৬' });
-            persistState();
-            document.getElementById('commentForm').reset();
-            renderComments(activeReadId);
-            renderPosts();
-            showToast('মন্তব্য যুক্ত হয়েছে।');
-        });
-
-        function deleteComment(postId, commentId) {
-            if (!state.comments[postId]) return;
-            state.comments[postId] = state.comments[postId].filter(c => c.id !== commentId);
-            persistState();
-            renderComments(postId);
-            renderPosts();
-            showToast('মন্তব্য মুছে ফেলা হয়েছে।');
-        }
-
-        function openSubmitModal() {
-            const sel = document.getElementById('subCategory');
-            sel.innerHTML = state.categories.map(c => `<option value="${escapeAttr(c)}">${c}</option>`).join('');
-            document.getElementById('submitEmailNote').textContent = state.settings.email;
-            renderSubmissionQueue();
-            document.getElementById('submitModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function renderSubmissionQueue() {
-            const wrap = document.getElementById('submissionQueueWrap');
-            const list = document.getElementById('submissionQueueList');
-            const queue = state.submissions || [];
-            document.getElementById('subQueueCount').textContent = queue.length.toLocaleString('bn-BD');
-            if (!queue.length) {
-                wrap.classList.add('hidden');
-                return;
-            }
-            wrap.classList.remove('hidden');
-            list.innerHTML = queue.map(q => `
-                <div class="p-2 rounded border border-hair bg-soft flex items-center justify-between gap-2">
-                    <span class="truncate"><strong>${q.title}</strong> — ${q.author} (${q.category})</span>
-                    <span class="text-muted shrink-0">${q.date}</span>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('submitForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const author = document.getElementById('subAuthor').value.trim();
-            const cat = document.getElementById('subCategory').value;
-            const title = document.getElementById('subTitle').value.trim();
-            const body = document.getElementById('subBody').value.trim();
-
-            state.submissions.unshift({ id: Date.now(), author, category: cat, title, date: '১৮ ডিসেম্বর ২০২৬' });
-            persistState();
-            renderSubmissionQueue();
-
-            const subject = encodeURIComponent(`[ব্যাসনির্বাণ সাবমিশন] ${cat}: ${title}`);
-            const mailBody = encodeURIComponent(`লেখকের নাম: ${author}\nবিভাগ: ${cat}\nশিরোনাম: ${title}\n\n---\n${body}`);
-            window.location.href = `mailto:${state.settings.email}?subject=${subject}&body=${mailBody}`;
-            showToast('স্থানীয় কিউতে সেভ হয়েছে ও ইমেইল ড্রাফট খোলা হচ্ছে।');
-        });
-
-        function toYoutubeEmbed(url) {
-            if (!url) return '';
-            const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([^&?\s]+)/);
-            return m ? `https://www.youtube.com/embed/${m[1]}` : '';
-        }
-
-        function openEditorModal(defaultType = 'post', editId = null) {
-            const existing = editId ? state.items.find(i => i.id === editId) : null;
-            document.getElementById('editorModalTitle').textContent = existing ? 'কনটেন্ট এডিট করুন' : 'নতুন কনটেন্ট যোগ করুন';
-            document.getElementById('editId').value = existing ? existing.id : '';
-            document.getElementById('editType').value = existing ? existing.type : (defaultType || 'post');
-            toggleEditorTypeFields(existing ? existing.category : null);
-
-            document.getElementById('editTitle').value = existing ? existing.title : '';
-            document.getElementById('editAuthor').value = existing ? existing.author : '';
-            document.getElementById('editDate').value = existing ? (existing.date || '') : '১৮ ডিসেম্বর ২০২৬';
-            document.getElementById('editBody').value = existing ? existing.body : '';
-            document.getElementById('editImageUrl').value = existing ? (existing.imageUrl || '') : '';
-            document.getElementById('editVideoUrl').value = existing ? (existing.videoUrl || '') : '';
-            document.getElementById('editAudioUrl').value = existing ? (existing.audioUrl || '') : '';
-            document.getElementById('editFileUrl').value = existing ? (existing.fileUrl || '') : '';
-            document.getElementById('editPricing').value = existing ? (existing.pricing || 'free') : 'free';
-            document.getElementById('editPriceText').value = existing ? (existing.priceText || '') : '';
-            document.getElementById('editActionUrl').value = existing ? (existing.actionUrl || '') : '';
-
-            document.getElementById('editorModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function toggleEditorTypeFields(selectedCat = null) {
-            const type = document.getElementById('editType').value;
-            const catSelect = document.getElementById('editCategory');
-            document.getElementById('ebookBookFields').classList.toggle('hidden', type === 'post');
-            const list = type === 'book' ? state.bookSubcategories : (type === 'ebook' ? ['ই-বুক'] : state.categories);
-            catSelect.innerHTML = list.map(c => `<option value="${escapeAttr(c)}">${c}</option>`).join('');
-            if (selectedCat && list.includes(selectedCat)) catSelect.value = selectedCat;
-        }
-
-        function handleImageUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                document.getElementById('editImageUrl').value = reader.result;
-                showToast('ছবি যুক্ত হয়েছে।');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        document.getElementById('editorForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const idVal = document.getElementById('editId').value;
-            const payload = {
-                id: idVal ? Number(idVal) : Date.now(),
-                type: document.getElementById('editType').value,
-                category: document.getElementById('editCategory').value,
-                title: document.getElementById('editTitle').value.trim(),
-                author: document.getElementById('editAuthor').value.trim(),
-                date: document.getElementById('editDate').value.trim(),
-                body: document.getElementById('editBody').value.trim(),
-                imageUrl: document.getElementById('editImageUrl').value.trim(),
-                videoUrl: document.getElementById('editVideoUrl').value.trim(),
-                audioUrl: document.getElementById('editAudioUrl').value.trim(),
-                fileUrl: document.getElementById('editFileUrl').value.trim(),
-                pricing: document.getElementById('editPricing').value,
-                priceText: document.getElementById('editPriceText').value.trim(),
-                actionUrl: document.getElementById('editActionUrl').value.trim()
-            };
-            if (idVal) {
-                const idx = state.items.findIndex(i => i.id === Number(idVal));
-                if (idx > -1) state.items[idx] = payload;
-            } else {
-                state.items.unshift(payload);
-            }
-            persistState();
-            renderAll();
-            closeModal('editorModal');
-            showToast(idVal ? 'আপডেট সংরক্ষিত হয়েছে।' : 'নতুন কনটেন্ট প্রকাশিত হয়েছে।');
-        });
-
-        function deleteItem(id) {
-            state.items = state.items.filter(i => i.id !== id);
-            persistState();
-            renderAll();
-            showToast('আইটেম মুছে ফেলা হয়েছে।');
-        }
-
-        function openAdminDrawer() {
-            const s = state.settings;
-            document.getElementById('setTitle').value = s.title;
-            document.getElementById('setSlug').value = s.slug || 'byasnirvaan';
-            document.getElementById('setTagline').value = s.tagline;
-            document.getElementById('setManifesto').value = s.manifesto;
-            document.getElementById('setEmail').value = s.email;
-            document.getElementById('setUrl').value = s.url || 'https://byasnirvaan.github.io';
-            document.getElementById('setFont').value = s.font;
-            document.getElementById('setAccent').value = s.accent;
-            renderManagerLists();
-            document.getElementById('adminDrawer').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function saveSiteSettings() {
-            state.settings.title = document.getElementById('setTitle').value.trim() || 'ব্যাসনির্বাণ';
-            state.settings.slug = document.getElementById('setSlug').value.trim() || 'byasnirvaan';
-            state.settings.tagline = document.getElementById('setTagline').value.trim();
-            state.settings.manifesto = document.getElementById('setManifesto').value.trim();
-            state.settings.email = document.getElementById('setEmail').value.trim();
-            state.settings.url = document.getElementById('setUrl').value.trim();
-            state.settings.font = document.getElementById('setFont').value;
-            state.settings.accent = document.getElementById('setAccent').value;
-            persistState();
-            renderAll();
-            showToast('সেটিংস সংরক্ষিত হয়েছে।');
-        }
-
-        function renderManagerLists() {
-            document.getElementById('manageCatsList').innerHTML = state.categories.map((c, idx) => `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs border border-hair rounded bg-soft">
-                    ${c} <button onclick="removeCategory(${idx})" class="text-red-600 hover:font-bold">×</button>
-                </span>`).join('');
-            document.getElementById('manageBookSubsList').innerHTML = state.bookSubcategories.map((c, idx) => `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs border border-hair rounded bg-soft">
-                    ${c} <button onclick="removeBookSub(${idx})" class="text-red-600 hover:font-bold">×</button>
-                </span>`).join('');
-        }
-
-        function addCategory() {
-            const val = document.getElementById('newCatInput').value.trim();
-            if (!val || state.categories.includes(val)) return;
-            state.categories.push(val);
-            document.getElementById('newCatInput').value = '';
-            persistState(); renderAll(); renderManagerLists();
-            showToast('নতুন বিভাগ যোগ হয়েছে।');
-        }
-
-        function removeCategory(idx) {
-            state.categories.splice(idx, 1);
-            persistState(); renderAll(); renderManagerLists();
-        }
-
-        function addBookSub() {
-            const val = document.getElementById('newBookSubInput').value.trim();
-            if (!val || state.bookSubcategories.includes(val)) return;
-            state.bookSubcategories.push(val);
-            document.getElementById('newBookSubInput').value = '';
-            persistState(); renderAll(); renderManagerLists();
-            showToast('বইয়ের উপবিভাগ যোগ হয়েছে।');
-        }
-
-        function removeBookSub(idx) {
-            state.bookSubcategories.splice(idx, 1);
-            persistState(); renderAll(); renderManagerLists();
-        }
-
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'byasnirvaan-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('byasnirvaan-backup.json ডাউনলোড হয়েছে।');
-        }
-
-        function importBackup(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(reader.result);
-                    if (parsed.settings && Array.isArray(parsed.items)) {
-                        state = parsed;
-                        state.comments = state.comments || {};
-                        state.submissions = state.submissions || [];
-                        persistState(); renderAll(); renderManagerLists();
-                        showToast('ব্যাকআপ রিস্টোর হয়েছে!');
-                    }
-                } catch {
-                    showToast('ব্যাকআপ ফাইলটি সঠিক নয়।');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function resetAllData() {
-            localStorage.removeItem(STORAGE_KEY);
-            state = JSON.parse(JSON.stringify(defaultState));
-            renderAll(); renderManagerLists();
-            showToast('ডিফল্ট অবস্থায় ফেরত আনা হয়েছে।');
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-            if (id === 'readerModal') {
-                document.getElementById('readVideoFrame').src = '';
-                document.getElementById('readAudioPlayer').src = '';
-                activeReadId = null;
-            }
-            document.body.style.overflow = '';
-        }
-
-        function escapeAttr(str) {
-            return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-        }
-
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            renderPosts();
-        });
-
-        ['readerModal', 'editorModal', 'adminDrawer', 'submitModal'].forEach(id => {
-            document.getElementById(id).addEventListener('click', (e) => {
-                if (e.target.id === id) closeModal(id);
-            });
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            renderAll();
-        });
-    </script>
-    <script id="byasnirvaan-color-studio">
-(function () {
-  const PALETTE = [
-    ["কাগজ সাদা", "#fcfaf5"], ["পুরোনো কাগজ", "#f4efe6"], ["খাকি পাণ্ডুলিপি", "#e8dec8"], ["ধূসর কালি", "#2b2927"],
-    ["সিঁদুর লাল", "#8b2e23"], ["ইটের লাল", "#a84332"], ["আলতা", "#9e2a4b"], ["মেরুন কালি", "#5c1f28"],
-    ["বর্ষা সবুজ", "#2b4c3f"], ["শ্যাওলা", "#4a6b53"], ["পাতা জলপাই", "#6b705c"], ["গাঢ় তমাল", "#1d352e"],
-    ["স্লেট নীল", "#1d3557"], ["প্রুশিয়ান", "#264653"], ["আকাশী ধূসর", "#5c768d"], ["কোবাল্ট", "#2b59c3"],
-    ["সরিষা হলুদ", "#b58900"], ["তামাটে", "#b5651d"], ["হিংগুল", "#c85a32"], ["বেগুনি কালি", "#4a2c5a"],
-    ["ল্যাভেন্ডার ছাই", "#6d597a"], ["মাটি ধূসর", "#7f746a"]
-  ];
-  const KEY = "byasnirvaan_custom_colors_v1";
-  const targets = {
-    "সব হেডিং (h1-h4)": "h1, h2, h3, h4",
-    "মূল টেক্সট (body)": "body",
-    "পেইজ ব্যাকগ্রাউন্ড": "body",
-    "কার্ড / সেকশন": "article, section, .card, main > div",
-    "লিংক ও বোতাম": "a, button",
-    "বর্ডার": "hr, article, section, header, footer"
-  };
-
-  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-  const styleTag = document.createElement("style");
-  styleTag.id = "bn-live-color-css";
-  document.head.appendChild(styleTag);
-
-  function applySaved() {
-    let css = "";
-    for (const [k, v] of Object.entries(saved)) {
-      if (k === "__bg") css += `html, body { background: ${v.color} !important; }\n`;
-      else if (k === "__fg") css += `body, p, li { color: ${v.color} !important; }\n`;
-      else if (k === "__h") css += `h1, h2, h3, h4 { color: ${v.color} !important; }\n`;
-      else if (k === "__card") css += `article, .card, section { background-color: ${v.color} !important; }\n`;
-      else if (k === "__link") css += `a { color: ${v.color} !important; }\n`;
-      else if (k === "__border") css += `*, *::before, *::after { border-color: ${v.color} !important; }\n`;
-      else if (v.selector) css += `${v.selector} { ${v.prop}: ${v.color} !important; }\n`;
-    }
-    styleTag.textContent = css;
-  }
-
-  const panel = document.createElement("div");
-  panel.style.cssText = "position:fixed;bottom:14px;right:14px;z-index:99999;background:#fffdf9;color:#1e1c1a;border:1px solid #8b2e23;border-radius:10px;padding:12px;width:270px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-family:sans-serif;font-size:13px;";
-  panel.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong>কালার স্টুডিও (২২ রঙ)</strong>
-      <button id="bnCsClose" style="border:none;background:none;font-size:16px;cursor:pointer;">✕</button>
-    </div>
-    <select id="bnCsSlot" style="width:100%;padding:6px;margin-bottom:8px;border:1px solid #ccc;border-radius:6px;">
-      <option value="__h">সব হেডিং (রঙ)</option>
-      <option value="__fg">মূল টেক্সট (রঙ)</option>
-      <option value="__bg">পেইজ ব্যাকগ্রাউন্ড</option>
-      <option value="__card">কার্ড ব্যাকগ্রাউন্ড</option>
-      <option value="__link">লিংক রঙ</option>
-      <option value="__border">বর্ডার রঙ</option>
-    </select>
-    <div id="bnCsSwatches" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px;"></div>
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
-      <input type="color" id="bnCsPicker" value="#8b2e23" style="width:42px;height:30px;border:none;padding:0;" />
-      <button id="bnCsPickEl" style="flex:1;padding:6px;border:1px solid #8b2e23;background:#f4efe6;border-radius:6px;cursor:pointer;">যেকোনো জায়গা ধরুন</button>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <button id="bnCsExport" style="flex:1;padding:6px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;">JSON</button>
-      <button id="bnCsReset" style="flex:1;padding:6px;border:1px solid #8b2e23;background:#8b2e23;color:#fff;border-radius:6px;cursor:pointer;">রিসেট</button>
-    </div>
-  `;
-  document.body.appendChild(panel);
-
-  const swBox = panel.querySelector("#bnCsSwatches");
-  const slotSel = panel.querySelector("#bnCsSlot");
-  const picker = panel.querySelector("#bnCsPicker");
-
-  function setColor(color) {
-    picker.value = color;
-    saved[slotSel.value] = { color };
-    localStorage.setItem(KEY, JSON.stringify(saved));
-    applySaved();
-  }
-
-  PALETTE.forEach(([name, hex]) => {
-    const b = document.createElement("button");
-    b.title = `${name} (${hex})`;
-    b.style.cssText = `height:26px;border:1px solid rgba(0,0,0,.25);border-radius:4px;background:${hex};cursor:pointer;`;
-    b.onclick = () => setColor(hex);
-    swBox.appendChild(b);
-  });
-
-  picker.oninput = (e) => setColor(e.target.value);
-  panel.querySelector("#bnCsClose").onclick = () => panel.remove();
-  panel.querySelector("#bnCsReset").onclick = () => {
-    localStorage.removeItem(KEY);
-    Object.keys(saved).forEach(k => delete saved[k]);
-    applySaved();
-  };
-  panel.querySelector("#bnCsExport").onclick = () => {
-    const blob = new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "byasnirvaan-colors.json";
-    a.click();
-  };
-
-  let picking = false;
-  panel.querySelector("#bnCsPickEl").onclick = () => {
-    picking = true;
-    alert("এবার পেজের যেকোনো হেডিং বা লেখায় ট্যাপ করুন।");
-  };
-  document.addEventListener("click", (e) => {
-    if (!picking || panel.contains(e.target)) return;
-    picking = false;
-    e.preventDefault();
-    e.stopPropagation();
-    const tag = e.target.tagName.toLowerCase();
-    const id = e.target.id ? `#${e.target.id}` : "";
-    const selector = id || tag;
-    const prop = e.target.matches("h1,h2,h3,h4,p,a,span,li,label") ? "color" : "background-color";
-    saved[`el_${Date.now()}`] = { selector, prop, color: picker.value };
-    localStorage.setItem(KEY, JSON.stringify(saved));
-    applySaved();
-  }, true);
-
-  applySaved();
-})();
-</script>
-</body>
-</html>
+    window.delPost = id => { db.posts = db.posts.filter(x=>x.id!==id); save(); modalBg.classList.remove("open"); renderAll(); };
+
+    COLORS.forEach(hex => {
+      const b = document.createElement("button");
+      b.className = "sw"; b.style.background = hex;
+      b.onclick = () => { db.colors[inSlot.value] = hex; save(); renderAll(); };
+      swatches.appendChild(b);
+    });
+    inPicker.oninput = e => { db.colors[inSlot.value] = e
